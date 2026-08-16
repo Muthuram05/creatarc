@@ -38,19 +38,19 @@ export default function Contact() {
           <ul className="contact__details">
             <li>
               <span className="contact__detail-label">Email</span>
-              <a href="mailto:hello@creatarc.com">hello@creatarc.com</a>
+              <a href="mailto:HQ@creatarc.in">HQ@creatarc.in</a>
             </li>
             <li>
               <span className="contact__detail-label">Phone</span>
-              <a href="tel:+910000000000">+91 00000 00000</a>
+              <a href="tel:+917448609321">+91 74486 09321</a>
             </li>
             <li>
-              <span className="contact__detail-label">Studio</span>
-              <span>Chennai, India · Remote-first</span>
+              <span className="contact__detail-label">Web</span>
+              <a href="https://www.creatarc.in">www.creatarc.in</a>
             </li>
           </ul>
 
-          <a href="https://wa.me/910000000000" className="btn btn--green contact__wa">
+          <a href="https://wa.me/917448609321" className="btn btn--green contact__wa">
             Chat on WhatsApp →
           </a>
         </div>

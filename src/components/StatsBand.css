@@ -1,6 +1,6 @@
 .statsband {
   background: var(--yellow-bright);
-  color: #0a0a0b;
+  color: #1a0f3d;
   padding-block: clamp(40px, 6vw, 68px);
 }
 .statsband__inner {
@@ -22,7 +22,7 @@
   top: 10%;
   height: 80%;
   width: 1px;
-  background: rgba(10, 10, 11, 0.18);
+  background: rgba(26, 15, 61, 0.22);
 }
 .statsband__value {
   font-family: var(--font-display);

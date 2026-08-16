@@ -1,21 +1,23 @@
 :root {
-  /* Palette */
-  --bg: #0a0a0b;
-  --bg-alt: #101011;
-  --bg-elev: #17171a;
-  --card: #161619;
-  --card-hover: #1c1c20;
-  --border: #262629;
-  --border-soft: #1e1e21;
+  /* Palette — deep indigo / purple */
+  --bg: #1a0f3d;
+  --bg-alt: #201448;
+  --bg-elev: #2a1a58;
+  --card: #2c1c5c;
+  --card-hover: #35226c;
+  --border: #3d2a72;
+  --border-soft: #2e2060;
 
-  --text: #f4f4f5;
-  --text-muted: #9a9aa2;
-  --text-dim: #6d6d75;
+  --text: #f5f2ff;
+  --text-muted: #b6a6d9;
+  --text-dim: #8574ac;
 
   --yellow: #f5c518;
-  --yellow-bright: #fbc800;
-  --purple: #7c5cff;
+  --yellow-bright: #fdc826;
+  --purple: #b9a3ff;
   --green: #22c55e;
+
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
 
   /* Type */
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
@@ -39,6 +41,13 @@ html {
 
 body {
   background: var(--bg);
+  background-image: radial-gradient(
+      1100px 700px at 82% -8%,
+      rgba(124, 92, 255, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(900px 600px at -10% 8%, rgba(90, 58, 180, 0.16), transparent 55%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -133,7 +142,7 @@ section {
 }
 .btn--primary {
   background: var(--yellow);
-  color: #0a0a0b;
+  color: #1a0f3d;
 }
 .btn--primary:hover {
   background: var(--yellow-bright);
@@ -183,5 +192,5 @@ section {
 
 ::selection {
   background: var(--yellow);
-  color: #0a0a0b;
+  color: #1a0f3d;
 }

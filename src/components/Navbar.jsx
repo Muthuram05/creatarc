@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Logo from './Logo.jsx'
 import './Navbar.css'
 
 const LINKS = [
@@ -24,7 +25,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <a href="#top" className="nav__logo">
-          Creat<span>ARC</span>
+          <Logo />
         </a>
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>

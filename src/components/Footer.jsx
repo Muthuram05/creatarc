@@ -1,3 +1,4 @@
+import Logo from './Logo.jsx'
 import './Footer.css'
 
 const COLS = [
@@ -17,7 +18,7 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <a href="#top" className="footer__logo">
-            Creat<span className="accent-purple">ARC</span>
+            <Logo withTagline className="logo--lg" />
           </a>
           <p>
             A creative and business growth agency built for brands that want to
