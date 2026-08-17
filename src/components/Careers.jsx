@@ -1,32 +1,46 @@
 import './Careers.css'
 
-const ROLES = [
+const WA = '917448609321'
+const waLink = (taskId) =>
+  `https://wa.me/${WA}?text=${encodeURIComponent(
+    `Hi CreatARC, I'd like to apply for task ${taskId}. Here's my portfolio:`,
+  )}`
+
+const TASKS = [
   {
+    id: 'CA-118',
     title: 'Brand Strategist',
-    type: 'Project-Based',
-    tags: ['Brand Strategy', 'Positioning', 'Research', 'Storytelling'],
+    brief:
+      'Positioning and messaging for a Coimbatore real-estate brand refresh. Live client, defined scope.',
+    tags: ['Brand Strategy', 'Positioning', 'Messaging'],
   },
   {
+    id: 'CA-124',
     title: 'Motion Designer',
-    type: 'Freelance',
-    tags: ['After Effects', 'Cinema 4D', 'Motion Graphics', 'Storyboarding'],
+    brief:
+      '10–15s brand-film cutdowns for social, built from existing footage. Fast turnaround.',
+    tags: ['After Effects', 'Motion Graphics', 'Social Cutdowns'],
   },
   {
+    id: 'CA-131',
     title: 'Copywriter / Content Lead',
-    type: 'Hybrid',
-    tags: ['Long-Form', 'Brand Voice', 'Social Copy', 'SEO'],
+    brief:
+      'Website and campaign copy in the CreatARC "for Sale" voice — bold, punchy, problem-first.',
+    tags: ['Brand Voice', 'Web Copy', 'Campaigns'],
   },
   {
+    id: 'CA-137',
     title: 'L&D Facilitator',
-    type: 'Contract',
-    tags: ['Training Design', 'Workshop Facilitation', 'Creative Coaching'],
+    brief:
+      'Run a 2-day creative-team upskilling workshop, in-person in Tamil Nadu.',
+    tags: ['Facilitation', 'Creative Coaching', 'Workshops'],
   },
 ]
 
 const STEPS = [
-  { n: '01', text: 'Apply via WhatsApp with your portfolio' },
-  { n: '02', text: '30-minute call to understand your strengths' },
-  { n: '03', text: 'Matched to a live project within 7 days' },
+  { n: '01', title: 'Discover', text: 'Browse live tasks below — real briefs, real clients.' },
+  { n: '02', title: 'Apply via WhatsApp', text: 'Tap Apply — your message is pre-filled with the Task ID.' },
+  { n: '03', title: 'Get Verified', text: 'We review your portfolio over WhatsApp and match you.' },
 ]
 
 export default function Careers() {
@@ -55,7 +69,10 @@ export default function Careers() {
               {STEPS.map((s) => (
                 <li key={s.n}>
                   <span className="careers__step-num">{s.n}</span>
-                  {s.text}
+                  <span className="careers__step-body">
+                    <strong>{s.title}</strong>
+                    {s.text}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -63,21 +80,27 @@ export default function Careers() {
         </div>
 
         <div className="careers__grid">
-          {ROLES.map((r) => (
-            <article className="role-card reveal" key={r.title}>
+          {TASKS.map((t) => (
+            <article className="role-card reveal" key={t.id}>
               <div className="role-card__head">
                 <div>
-                  <h3 className="role-card__title">{r.title}</h3>
-                  <span className="role-card__type">{r.type}</span>
+                  <h3 className="role-card__title">{t.title}</h3>
+                  <span className="role-card__type">Task {t.id}</span>
                 </div>
                 <span className="role-card__open">● Open</span>
               </div>
+              <p className="role-card__brief">{t.brief}</p>
               <div className="role-card__tags">
-                {r.tags.map((t) => (
-                  <span key={t}>{t}</span>
+                {t.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <a href="#contact" className="btn btn--green btn--block role-card__apply">
+              <a
+                href={waLink(t.id)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn--green btn--block role-card__apply"
+              >
                 Apply on WhatsApp →
               </a>
             </article>

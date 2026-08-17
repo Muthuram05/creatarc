@@ -14,21 +14,27 @@ export default function Hero() {
         </h1>
 
         <p className="hero__lead reveal">
-          We build brands, produce content, train creative teams, and engineer
-          growth strategies for businesses that refuse to be invisible.
+          Identity, creative, and internal team consistency — solved by one
+          partner. We don't just make you look good. We make your business run
+          well, consistently.
         </p>
 
         <div className="hero__actions reveal">
-          <a href="#services" className="btn btn--primary">
-            See Our Services →
+          <a href="#contact" className="btn btn--primary">
+            Work With Us →
           </a>
-          <a href="#work" className="btn btn--ghost">
-            View Work ↗
+          <a href="#careers" className="btn btn--ghost">
+            Join as Freelancer ↗
+          </a>
+          <a href="#work" className="hero__film-link">
+            <span className="hero__play">▶</span> Watch Full Film
           </a>
         </div>
 
         <div className="hero__tag">
-          Made for <span className="accent-yellow">Identity.</span>
+          Founded in Coimbatore.
+          <br />
+          <span className="accent-yellow">Working across Tamil Nadu.</span>
         </div>
 
         <div className="hero__scroll" aria-hidden="true">

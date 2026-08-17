@@ -4,11 +4,23 @@ import './Footer.css'
 const COLS = [
   {
     heading: 'Services',
-    links: ['Identity Creation', 'Creative Production', 'L&D Formation', 'Growth & Sales'],
+    links: [
+      { label: 'Identity Creation', href: '#services' },
+      { label: 'Creatives', href: '#services' },
+      { label: 'L&D Team Formation', href: '#services' },
+      { label: 'Business Growth & Sales', href: '#services' },
+    ],
   },
   {
     heading: 'Company',
-    links: ['Work', 'Studio', 'Careers', 'Contact'],
+    links: [
+      { label: 'About', href: '#top' },
+      { label: 'Work', href: '#work' },
+      { label: 'Studio', href: '#studio' },
+      { label: 'Careers', href: '#careers' },
+      { label: 'Insights', href: '#studio' },
+      { label: 'Contact', href: '#contact' },
+    ],
   },
 ]
 
@@ -21,8 +33,9 @@ export default function Footer() {
             <Logo withTagline className="logo--lg" />
           </a>
           <p>
-            A creative and business growth agency built for brands that want to
-            keep, not follow. Chennai-based. Remote-ready.
+            A Coimbatore-founded creative &amp; business growth agency, bringing
+            identity, creative excellence, and consistency to businesses across
+            Tamil Nadu.
           </p>
         </div>
 
@@ -31,8 +44,8 @@ export default function Footer() {
             <h4>{c.heading}</h4>
             <ul>
               {c.links.map((l) => (
-                <li key={l}>
-                  <a href="#top">{l}</a>
+                <li key={l.label}>
+                  <a href={l.href}>{l.label}</a>
                 </li>
               ))}
             </ul>

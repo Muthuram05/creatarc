@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import './Contact.css'
 
-const SERVICES = [
+const SERVICE_OPTIONS = [
   'Identity Creation',
-  'Creative Production',
-  'L&D Team Formation',
-  'Business Growth & Sales',
+  'Creatives',
+  'L&D & Consistency',
+  'Business Growth',
+  'Not Sure Yet',
 ]
 
 export default function Contact() {
@@ -45,41 +46,56 @@ export default function Contact() {
               <a href="tel:+917448609321">+91 74486 09321</a>
             </li>
             <li>
-              <span className="contact__detail-label">Web</span>
-              <a href="https://www.creatarc.in">www.creatarc.in</a>
+              <span className="contact__detail-label">Studio</span>
+              <span>Coimbatore, Tamil Nadu</span>
             </li>
           </ul>
 
-          <a href="https://wa.me/917448609321" className="btn btn--green contact__wa">
+          <a
+            href="https://wa.me/917448609321"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn--green contact__wa"
+          >
             Chat on WhatsApp →
           </a>
+          <p className="contact__freelance-note">
+            Freelancer? Head to <a href="#careers">Careers</a> to apply for a live
+            project.
+          </p>
         </div>
 
         <form className="contact__form reveal" onSubmit={handleSubmit}>
           <h3 className="contact__form-title">Business Inquiry</h3>
 
           <label className="field">
-            <span>Full Name</span>
-            <input type="text" name="name" placeholder="Jane Okafor" required />
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required />
           </label>
 
           <label className="field">
-            <span>Email Address</span>
-            <input type="email" name="email" placeholder="jane@company.com" required />
+            <span>Business Name</span>
+            <input type="text" name="business" placeholder="Your business name" />
           </label>
 
-          <label className="field">
-            <span>Company / Brand</span>
-            <input type="text" name="company" placeholder="Your company name" />
-          </label>
+          <div className="field-row">
+            <label className="field">
+              <span>Phone</span>
+              <input type="tel" name="phone" placeholder="+91 …" required />
+            </label>
+            <label className="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@business.com" required />
+            </label>
+          </div>
 
           <label className="field">
-            <span>Service</span>
+            <span>What are you looking for?</span>
             <select name="service" defaultValue="" required>
               <option value="" disabled>
-                Select a service…
+                Select an option…
               </option>
-              {SERVICES.map((s) => (
+              {SERVICE_OPTIONS.map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
@@ -88,16 +104,16 @@ export default function Contact() {
           </label>
 
           <label className="field">
-            <span>Tell Us About Your Project</span>
+            <span>Message (optional)</span>
             <textarea
               name="message"
-              rows="4"
-              placeholder="Brief description of your goals…"
+              rows="3"
+              placeholder="Tell us a little about your project…"
             />
           </label>
 
           <button type="submit" className="btn btn--primary btn--block">
-            {sent ? 'Sent — we\'ll be in touch ✓' : 'Send Inquiry →'}
+            {sent ? "Sent — we'll call you back shortly ✓" : 'Send Inquiry →'}
           </button>
         </form>
       </div>

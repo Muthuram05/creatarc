@@ -60,10 +60,33 @@
   margin-bottom: 4px;
 }
 
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
 .field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.contact__freelance-note {
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.contact__freelance-note a {
+  color: var(--yellow);
+}
+.contact__freelance-note a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 460px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
 }
 .field > span {
   font-size: 0.68rem;

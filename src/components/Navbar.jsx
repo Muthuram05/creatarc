@@ -34,14 +34,24 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn--primary nav__cta--mobile" onClick={() => setOpen(false)}>
-            Get Started
-          </a>
+          <div className="nav__cta-group nav__cta-group--mobile">
+            <a href="#careers" className="btn btn--ghost" onClick={() => setOpen(false)}>
+              Join Us
+            </a>
+            <a href="#contact" className="btn btn--primary" onClick={() => setOpen(false)}>
+              Work With Us
+            </a>
+          </div>
         </nav>
 
-        <a href="#contact" className="btn btn--primary nav__cta">
-          Get Started
-        </a>
+        <div className="nav__cta-group">
+          <a href="#careers" className="btn btn--ghost">
+            Join Us
+          </a>
+          <a href="#contact" className="btn btn--primary">
+            Work With Us
+          </a>
+        </div>
 
         <button
           className={`nav__burger ${open ? 'is-open' : ''}`}

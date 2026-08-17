@@ -5,22 +5,22 @@ const CHANNELS = [
     tag: 'Podcast',
     icon: '🎙',
     title: 'The Creative Brief',
-    copy: 'Weekly conversations with founders, creative directors, and brand builders on what it actually takes to grow.',
-    meta: '42 episodes',
+    copy: 'Conversations with founders, creative directors, and brand builders on what it actually takes to grow.',
+    meta: 'Listen →',
   },
   {
     tag: 'YouTube',
     icon: '▶',
     title: 'Creative Studio',
     copy: 'Behind-the-scenes production walkthroughs, brand teardowns, and creative process deep dives.',
-    meta: '18k subs',
+    meta: 'Watch →',
   },
   {
     tag: 'Instagram',
     icon: '◎',
     title: '@creatarc',
-    copy: 'Daily creative provocations, work-in-progress, and client wins. Follow if you want to think better.',
-    meta: '32k followers',
+    copy: 'Creative provocations, work-in-progress, and the thinking behind what we build.',
+    meta: 'Follow →',
   },
 ]
 
@@ -36,8 +36,8 @@ export default function Studio() {
             <span className="accent-purple">Studio.</span>
           </h2>
           <p className="studio__copy">
-            We publish ideas, not just services. Every week we share what we know
-            about brand, creativity, and growth — for free.
+            The minds behind the work, in public. We build trust before the first
+            sales conversation — through podcast, YouTube, and Instagram.
           </p>
         </div>
 

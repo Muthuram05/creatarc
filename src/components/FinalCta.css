@@ -1,0 +1,29 @@
+.finalcta {
+  background: var(--yellow-bright);
+  color: #1a0f3d;
+  padding-block: clamp(56px, 9vw, 100px);
+}
+.finalcta__inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.finalcta__title {
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+}
+.finalcta__copy {
+  max-width: 460px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #3a2a12;
+}
+.finalcta__btn {
+  margin-top: 8px;
+  background: #1a0f3d;
+  color: var(--yellow);
+}
+.finalcta__btn:hover {
+  background: #24175a;
+}
