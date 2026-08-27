@@ -1,0 +1,112 @@
+.cta-section {
+  position: relative;
+  overflow: hidden;
+}
+.cta-section--freelance {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.cta-section--business {
+  background:
+    radial-gradient(700px 420px at 88% 12%, rgba(124, 92, 255, 0.16), transparent 60%),
+    var(--bg);
+}
+
+.cta-section__inner {
+  max-width: 760px;
+}
+
+.cta-section__title {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin-bottom: 24px;
+}
+
+.cta-section__copy {
+  max-width: 560px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+.cta-section__points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-bottom: 36px;
+}
+.cta-section__points li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.cta-section__points li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.cta-section__btn {
+  font-size: 0.74rem;
+  padding: 17px 30px;
+}
+
+/* ---- Welcome (freelance) variant ---- */
+.welcome {
+  max-width: 760px;
+}
+.welcome__title {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  margin-bottom: 30px;
+}
+.welcome__emoji {
+  font-family: var(--font-body);
+}
+.welcome__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+.welcome__body p {
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+}
+.welcome__body strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.welcome__highlight-inline {
+  color: var(--text);
+  font-weight: 600;
+}
+.welcome__highlight {
+  color: var(--text) !important;
+  font-weight: 600;
+  font-size: 1.15rem !important;
+}
+.welcome__sign {
+  margin-top: 28px;
+  margin-bottom: 36px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+.welcome__fire {
+  font-family: var(--font-body);
+}
+.welcome__team {
+  color: var(--text-muted);
+}
+.welcome__tagline {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

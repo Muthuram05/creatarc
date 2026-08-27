@@ -1,0 +1,221 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import './QuestionnaireModal.css'
+
+// Build a readable WhatsApp message from the filled-in answers, grouped by
+// section. Empty answers are skipped to keep the message tidy.
+function buildWhatsAppMessage(title, steps, answers) {
+  const lines = [`*CreatARC — ${title}*`, '']
+
+  steps.forEach((step) => {
+    const answered = step.fields.filter((f) => (answers[f.name] ?? '').toString().trim())
+    if (answered.length === 0) return
+    lines.push(`*${step.key}. ${step.section}*`)
+    answered.forEach((f) => {
+      lines.push(`${f.label} ${answers[f.name].toString().trim()}`)
+    })
+    lines.push('')
+  })
+
+  return lines.join('\n').trim()
+}
+
+function Field({ field, value, onChange }) {
+  const id = `q-${field.name}`
+  const common = {
+    id,
+    name: field.name,
+    value: value ?? '',
+    onChange: (e) => onChange(field.name, e.target.value),
+  }
+
+  return (
+    <label className="qfield" htmlFor={id}>
+      <span className="qfield__label">{field.label}</span>
+      {field.type === 'textarea' ? (
+        <textarea {...common} rows="3" placeholder="Your answer…" />
+      ) : field.type === 'select' ? (
+        <select {...common} className="qfield__select">
+          <option value="" disabled>
+            Select…
+          </option>
+          {field.options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <input {...common} type={field.type} placeholder="Your answer…" />
+      )}
+    </label>
+  )
+}
+
+export default function QuestionnaireModal({
+  open,
+  onClose,
+  title,
+  subtitle,
+  steps,
+  whatsappNumber = '917448609321',
+}) {
+  const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState({})
+  const [submitted, setSubmitted] = useState(false)
+  const [waUrl, setWaUrl] = useState('')
+  const dialogRef = useRef(null)
+  const bodyRef = useRef(null)
+
+  // reset each time the modal opens
+  useEffect(() => {
+    if (open) {
+      setStep(0)
+      setAnswers({})
+      setSubmitted(false)
+      setWaUrl('')
+    }
+  }, [open])
+
+  // lock body scroll + Esc to close while open
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    dialogRef.current?.focus()
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+
+  const total = steps.length
+  const current = steps[step]
+  const isLast = step === total - 1
+  const progress = ((step + 1) / total) * 100
+
+  const setAnswer = (name, val) => setAnswers((a) => ({ ...a, [name]: val }))
+
+  const goNext = () => {
+    if (isLast) {
+      const message = buildWhatsAppMessage(title, steps, answers)
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+      setWaUrl(url)
+      // Opened inside the click gesture so browsers don't block it.
+      window.open(url, '_blank', 'noopener,noreferrer')
+      setSubmitted(true)
+      return
+    }
+    setStep((s) => Math.min(s + 1, total - 1))
+    bodyRef.current?.scrollTo({ top: 0 })
+  }
+  const goBack = () => {
+    setStep((s) => Math.max(s - 1, 0))
+    bodyRef.current?.scrollTo({ top: 0 })
+  }
+
+  return createPortal(
+    <div className="qmodal" onMouseDown={onClose}>
+      <div
+        className="qmodal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qmodal-title"
+        tabIndex={-1}
+        ref={dialogRef}
+        onMouseDown={(e) => e.stopPropagation()}
+      >
+        <button className="qmodal__close" onClick={onClose} aria-label="Close">
+          ✕
+        </button>
+
+        {submitted ? (
+          <div className="qmodal__success">
+            <div className="qmodal__success-icon">✓</div>
+            <h3>Almost done!</h3>
+            <p>
+              We've opened WhatsApp with your details pre-filled — just hit{' '}
+              <strong>send</strong> to submit to the CreatARC team. If WhatsApp
+              didn't open, use the button below.
+            </p>
+            <a
+              className="btn btn--green"
+              href={waUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open WhatsApp →
+            </a>
+            <button className="btn btn--ghost qmodal__success-done" onClick={onClose}>
+              Done
+            </button>
+          </div>
+        ) : (
+          <>
+            <header className="qmodal__head">
+              <div>
+                <p className="qmodal__eyebrow" id="qmodal-title">
+                  {title}
+                </p>
+                <h3 className="qmodal__section">
+                  {current.key}. {current.section}
+                </h3>
+              </div>
+              <span className="qmodal__step">
+                Step {step + 1} / {total}
+              </span>
+            </header>
+
+            <div className="qmodal__progress" aria-hidden="true">
+              <span style={{ width: `${progress}%` }} />
+            </div>
+
+            <div className="qmodal__body" ref={bodyRef}>
+              {subtitle && step === 0 && (
+                <p className="qmodal__subtitle">{subtitle}</p>
+              )}
+              {current.fields.map((f) => (
+                <Field
+                  key={f.name}
+                  field={f}
+                  value={answers[f.name]}
+                  onChange={setAnswer}
+                />
+              ))}
+            </div>
+
+            <footer className="qmodal__foot">
+              <button
+                className="btn btn--ghost"
+                onClick={goBack}
+                disabled={step === 0}
+              >
+                ← Back
+              </button>
+              <div className="qmodal__dots" aria-hidden="true">
+                {steps.map((s, i) => (
+                  <span
+                    key={s.key}
+                    className={`qmodal__dot ${i === step ? 'is-active' : ''} ${
+                      i < step ? 'is-done' : ''
+                    }`}
+                  />
+                ))}
+              </div>
+              <button className="btn btn--primary" onClick={goNext}>
+                {isLast ? 'Submit' : 'Next →'}
+              </button>
+            </footer>
+          </>
+        )}
+      </div>
+    </div>,
+    document.body,
+  )
+}

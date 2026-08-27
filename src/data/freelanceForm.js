@@ -1,0 +1,137 @@
+// Freelancer onboarding questionnaire — source: "Website freelance page" PDF.
+// Each lettered section (A–J) is one step/page in the popup wizard.
+
+const YESNO = ['Yes', 'No']
+const YESNOMAYBE = ['Yes', 'No', 'Maybe']
+
+export const freelanceSteps = [
+  {
+    key: 'A',
+    section: 'Basic Information',
+    fields: [
+      { name: 'fullName', label: 'Full Name', type: 'text' },
+      { name: 'preferredName', label: 'Preferred Name', type: 'text' },
+      { name: 'ageRange', label: 'Date of Birth / Age Range', type: 'text' },
+      { name: 'cityState', label: 'City & State', type: 'text' },
+      { name: 'country', label: 'Country', type: 'text' },
+      { name: 'contactNumber', label: 'Preferred Contact Number', type: 'tel' },
+      { name: 'email', label: 'Professional Email Address', type: 'email' },
+      { name: 'whatsapp', label: 'WhatsApp / Preferred Communication Platform', type: 'text' },
+      { name: 'linkedin', label: 'LinkedIn Profile', type: 'url' },
+    ],
+  },
+  {
+    key: 'B',
+    section: 'Professional Identity',
+    fields: [
+      { name: 'primaryRole', label: 'What is your primary professional role?', type: 'text' },
+      { name: 'services', label: 'What services do you provide as a freelancer?', type: 'textarea' },
+      { name: 'yearsExperience', label: 'How many years of professional experience do you have?', type: 'text' },
+      { name: 'freelanceDuration', label: 'How long have you been working as a freelancer?', type: 'text' },
+      { name: 'independentOrAgency', label: 'Are you working independently or through an agency/team?', type: 'text' },
+      { name: 'teamRole', label: 'If you work with a team, what is your role within the team?', type: 'text' },
+      { name: 'industries', label: 'What industries or business sectors have you worked with?', type: 'textarea' },
+      { name: 'clientTypes', label: 'What type of clients do you usually work with?', type: 'text' },
+      { name: 'preferredProjectType', label: 'What is your preferred project type?', type: 'text' },
+      { name: 'enjoyMost', label: 'What type of work do you enjoy the most?', type: 'text' },
+      { name: 'preferNotToTake', label: 'What type of work do you prefer not to take?', type: 'text' },
+    ],
+  },
+  {
+    key: 'C',
+    section: 'Education & Professional Development',
+    fields: [
+      { name: 'skillsImproving', label: 'What professional skills are you currently trying to improve?', type: 'textarea' },
+      { name: 'stayUpdated', label: 'How do you keep yourself updated with industry trends and technologies?', type: 'textarea' },
+    ],
+  },
+  {
+    key: 'D',
+    section: 'Professional Experience',
+    fields: [
+      { name: 'journey', label: 'Briefly describe your overall professional journey.', type: 'textarea' },
+      { name: 'achievements', label: 'What are your three strongest professional achievements?', type: 'textarea' },
+      { name: 'challengingProject', label: 'What is the most challenging project you have completed?', type: 'textarea' },
+      { name: 'workedStartups', label: 'Have you worked with startups before?', type: 'select', options: YESNO },
+      { name: 'workedInternational', label: 'Have you worked with international clients?', type: 'select', options: YESNO },
+      { name: 'differentiator', label: 'What makes your work different from other freelancers?', type: 'textarea' },
+    ],
+  },
+  {
+    key: 'E',
+    section: 'Skills & Expertise',
+    fields: [
+      { name: 'primarySkills', label: 'List your primary skills.', type: 'textarea' },
+      { name: 'primaryRating', label: 'Rate your expertise in your primary skill(s) from 1–10.', type: 'select', options: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] },
+      { name: 'secondarySkills', label: 'List your secondary skills.', type: 'textarea' },
+      { name: 'tools', label: 'Which software / tools / platforms do you regularly use?', type: 'textarea' },
+      { name: 'aiTools', label: 'Which AI tools do you use in your workflow?', type: 'text' },
+      { name: 'learning', label: 'What new tools or technologies are you currently learning?', type: 'text' },
+      { name: 'independentProjects', label: 'What type of projects can you independently handle from start to finish?', type: 'textarea' },
+      { name: 'collabProjects', label: 'What type of projects would require collaboration with another professional?', type: 'textarea' },
+    ],
+  },
+  {
+    key: 'F',
+    section: 'Availability & Commitment',
+    fields: [
+      { name: 'otherClients', label: 'Are you currently working with other clients?', type: 'text' },
+      { name: 'hoursPerWeek', label: 'How many hours can you realistically dedicate to CreatARC per week?', type: 'text' },
+      { name: 'daysAvailable', label: 'What days are you generally available?', type: 'text' },
+      { name: 'workingHours', label: 'What are your preferred working hours?', type: 'text' },
+      { name: 'responseTime', label: 'What is your usual response time during working hours?', type: 'text' },
+      { name: 'advanceNotice', label: 'How much advance notice do you need before starting a project?', type: 'text' },
+      { name: 'urgentComfort', label: 'Are you comfortable working with urgent or deadline-sensitive projects?', type: 'select', options: YESNOMAYBE },
+      { name: 'meetingsComfort', label: 'Are you comfortable attending online meetings when required?', type: 'select', options: YESNO },
+      { name: 'departmentsComfort', label: 'Are you comfortable working with different departments within CreatARC?', type: 'select', options: YESNO },
+      { name: 'turnaround', label: 'What is your expected turnaround time for a standard assignment?', type: 'text' },
+    ],
+  },
+  {
+    key: 'G',
+    section: 'Working Style',
+    fields: [
+      { name: 'independentOrCollab', label: 'Do you prefer working independently or collaboratively?', type: 'text' },
+      { name: 'organizePrioritize', label: 'How do you organize and prioritize multiple assignments?', type: 'textarea' },
+      { name: 'tightDeadlines', label: 'How do you handle tight deadlines?', type: 'textarea' },
+      { name: 'requirementChanges', label: 'How do you handle changes in project requirements?', type: 'textarea' },
+      { name: 'communicateDelays', label: 'How do you communicate project delays or challenges?', type: 'textarea' },
+      { name: 'infoNeeded', label: 'What information do you need from a client before beginning a project?', type: 'textarea' },
+      { name: 'pmTools', label: 'What project-management or communication tools are you comfortable using?', type: 'text' },
+      { name: 'confidentiality', label: 'How do you maintain confidentiality of client information?', type: 'textarea' },
+      { name: 'professionalComm', label: 'What does professional communication mean to you?', type: 'textarea' },
+    ],
+  },
+  {
+    key: 'H',
+    section: 'Portfolio & Quality',
+    fields: [
+      { name: 'portfolioLink', label: 'Portfolio link', type: 'url' },
+      { name: 'bestProject', label: 'Which project in your portfolio best represents your capabilities?', type: 'textarea' },
+      { name: 'proudWhy', label: 'Why are you particularly proud of that project?', type: 'textarea' },
+      { name: 'contribution', label: 'What was your contribution?', type: 'textarea' },
+      { name: 'clientObjective', label: "What was the client's objective?", type: 'textarea' },
+      { name: 'contributionSuccess', label: "How did your work contribute to the project's success?", type: 'textarea' },
+      { name: 'references', label: 'Can you provide professional references or previous client testimonials, if available?', type: 'textarea' },
+      { name: 'feedback', label: 'How do you normally receive and implement client feedback?', type: 'textarea' },
+      { name: 'quality', label: 'How do you ensure the quality of your final deliverables?', type: 'textarea' },
+    ],
+  },
+  {
+    key: 'J',
+    section: 'Expectations from CreatARC',
+    fields: [
+      { name: 'whyInterested', label: 'Why are you interested in working with CreatARC?', type: 'textarea' },
+      { name: 'knowAbout', label: 'What do you know about CreatARC?', type: 'textarea' },
+      { name: 'attracted', label: 'What attracted you to our company?', type: 'textarea' },
+      { name: 'projectsWanted', label: 'What type of projects would you like to work on with CreatARC?', type: 'textarea' },
+      { name: 'valueBring', label: 'What value do you believe you can bring to CreatARC?', type: 'textarea' },
+      { name: 'expectFromYou', label: 'What can CreatARC expect from you as a freelancer?', type: 'textarea' },
+      { name: 'expectFromUs', label: 'What do you expect from CreatARC as a client / organization?', type: 'textarea' },
+      { name: 'commSupport', label: 'What kind of communication and support do you expect from our team?', type: 'textarea' },
+      { name: 'longTerm', label: 'Are you interested in developing a long-term professional relationship with CreatARC?', type: 'select', options: YESNOMAYBE },
+      { name: 'largerResp', label: 'Would you be interested in taking larger responsibilities in future projects?', type: 'select', options: YESNOMAYBE },
+      { name: 'collaborate', label: 'Would you be interested in collaborating with other CreatARC freelancers and departments?', type: 'select', options: YESNOMAYBE },
+    ],
+  },
+]
