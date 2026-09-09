@@ -3,132 +3,322 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 120px;
-  padding-bottom: 80px;
+  padding-top: 132px;
+  padding-bottom: 48px;
   overflow: hidden;
+  background-image: linear-gradient(
+      180deg,
+      transparent 58%,
+      rgba(26, 15, 61, 0.85) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(23, 13, 52, 0.97) 0%,
+      rgba(23, 13, 52, 0.94) 46%,
+      rgba(23, 13, 52, 0.66) 58%,
+      rgba(23, 13, 52, 0.26) 78%,
+      rgba(23, 13, 52, 0.5) 100%
+    ),
+    url('/hero-bg.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
 }
 
-.hero__glow {
-  position: absolute;
-  top: -10%;
-  right: -5%;
-  width: 60vw;
-  height: 60vw;
-  max-width: 780px;
-  max-height: 780px;
-  background: radial-gradient(
-    circle at center,
-    rgba(155, 120, 255, 0.42),
-    rgba(124, 92, 255, 0.12) 45%,
-    transparent 70%
-  );
-  filter: blur(20px);
-  pointer-events: none;
-}
-
-.hero__inner {
+.hero .hero__inner {
   position: relative;
   z-index: 1;
-}
-
-.hero__title {
-  font-size: clamp(3.4rem, 12vw, 8.5rem);
-  margin-bottom: 28px;
-}
-
-.hero__lead {
-  max-width: 480px;
-  color: var(--text-muted);
-  font-size: 1.05rem;
-  margin-bottom: 38px;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-.hero__film-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  transition: color 0.18s ease;
-}
-.hero__film-link:hover {
-  color: var(--text);
-}
-.hero__play {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  font-size: 0.6rem;
-  color: var(--yellow);
-}
-.hero__film-link:hover .hero__play {
-  border-color: var(--yellow);
-}
-
-.hero__tag {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  text-transform: uppercase;
-  color: var(--text-dim);
-  text-align: right;
-  line-height: 1.2;
-}
-
-.hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: -40px;
-  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  width: 100%;
+  max-width: 1720px;
+}
+
+/* ---------- eyebrow ---------- */
+.hero__eyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.62rem;
-  font-weight: 600;
+  gap: 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.hero__eyebrow-line {
+  display: inline-block;
+  width: 54px;
+  height: 2px;
+  background: var(--yellow);
+  position: relative;
+}
+.hero__eyebrow-line::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  top: 0;
+  width: 8px;
+  height: 2px;
+  background: var(--yellow);
+}
+
+/* ---------- title ---------- */
+.hero__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  font-size: clamp(2.9rem, 6vw, 5.3rem);
+  line-height: 1.02;
+  margin-bottom: 24px;
+}
+
+/* ---------- lead ---------- */
+.hero__lead {
+  max-width: 470px;
+  color: var(--text-muted);
+  font-size: 1.06rem;
+  line-height: 1.6;
+  margin-bottom: 38px;
+}
+.hero__lead-accent {
+  font-weight: 600;
+}
+
+/* ---------- feature grid ---------- */
+.hero__features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+  max-width: 620px;
+  margin-bottom: 42px;
+}
+.hero__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.hero__feature-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  background: rgba(245, 197, 24, 0.1);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+}
+.hero__feature-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.hero__feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero__feature-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.hero__feature-desc {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+/* ---------- actions ---------- */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.hero__actions .hero__cta {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 17px 32px;
+  border-radius: 10px;
+  box-shadow: 0 16px 40px -18px rgba(245, 197, 24, 0.65);
+}
+.hero__how {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.18s ease;
+}
+.hero__how-play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--yellow);
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.hero__how-play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+.hero__how:hover .hero__how-play {
+  background: var(--yellow);
+  color: #1a0f3d;
+}
+
+/* ---------- footer: stats + brands ---------- */
+.hero__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 26px 32px;
+}
+.hero__stat-pill {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(20, 11, 48, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 18px 6px;
+}
+.hero__stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 22px;
+  position: relative;
+}
+.hero__stat + .hero__stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+.hero__stat-icon {
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+}
+.hero__stat-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.hero__stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero__stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--yellow);
+  line-height: 1;
+}
+.hero__stat-pre {
+  color: var(--text);
+}
+.hero__stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.hero__brands {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  text-align: right;
+}
+.hero__brands-title {
+  font-size: 0.8rem;
   color: var(--text-dim);
 }
-.hero__scroll-line {
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(to bottom, var(--text-dim), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
+.hero__brands-logos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.hero__brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgba(245, 242, 255, 0.82);
 }
 
-@keyframes scrollPulse {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scaleY(0.7);
+/* ---------- responsive ---------- */
+/* Below ~1340px the stats pill + brands stop fitting side by side —
+   center them so the wrapped layout still reads intentionally. */
+@media (max-width: 1340px) {
+  .hero__footer {
+    justify-content: center;
   }
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
+  .hero__brands {
+    align-items: center;
+    text-align: center;
   }
 }
 
-@media (max-width: 640px) {
-  .hero__tag {
+@media (max-width: 1024px) {
+  .hero {
+    background-image: linear-gradient(
+        180deg,
+        rgba(23, 13, 52, 0.86) 0%,
+        rgba(23, 13, 52, 0.78) 45%,
+        rgba(23, 13, 52, 0.92) 100%
+      ),
+      url('/hero-bg.png');
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 116px;
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
+  }
+  .hero__features {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero__actions {
+    gap: 20px;
+  }
+  .hero__stat-pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+  }
+  .hero__stat {
+    flex: 1 0 44%;
+  }
+  .hero__stat:nth-child(3)::before,
+  .hero__stat:nth-child(odd)::before {
     display: none;
   }
-  .hero__scroll {
-    display: none;
+  .hero__brands-logos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 24px;
   }
 }

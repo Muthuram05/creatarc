@@ -19,30 +19,30 @@ export default function Logo({ withTagline = false, className = '' }) {
           r="34"
           fill="none"
           stroke="currentColor"
-          strokeWidth="8"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray="176 38"
           transform="rotate(-58 50 50)"
         />
         {/* the "A" chevron */}
         <path
-          d="M33 71 L50 29 L67 71"
+          d="M32 72 L50 27 L68 72"
           fill="none"
           stroke="currentColor"
-          strokeWidth="8"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         {/* crossbar */}
         <path
-          d="M41 56 H59"
+          d="M41 57 H59"
           fill="none"
           stroke="currentColor"
-          strokeWidth="7"
+          strokeWidth="9"
           strokeLinecap="round"
         />
         {/* the "i" dot */}
-        <circle cx="73" cy="22" r="5.5" fill="#ffffff" />
+        <circle cx="74" cy="21" r="6" fill="#ffffff" />
       </svg>
 
       <span className="logo__text">

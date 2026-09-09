@@ -13,6 +13,11 @@
   border-bottom-color: var(--border-soft);
 }
 
+/* span nearly edge-to-edge (matches the design) instead of the 1200px cap */
+.nav .nav__inner {
+  max-width: 1720px;
+}
+
 .nav__inner {
   display: flex;
   align-items: center;
@@ -27,19 +32,33 @@
 .nav__logo .logo__word {
   font-size: 1.35rem;
 }
+.nav__logo .logo__tagline {
+  position: relative;
+  margin-top: 3px;
+  padding-top: 4px;
+  font-size: 0.5rem;
+}
+.nav__logo .logo__tagline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--yellow), rgba(245, 197, 24, 0.15));
+}
 
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 34px;
   margin-left: auto;
-  margin-right: 36px;
+  margin-right: 34px;
 }
 .nav__links a {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
   transition: color 0.18s ease;
   position: relative;
@@ -67,7 +86,19 @@
   gap: 12px;
 }
 .nav__cta-group .btn {
-  padding: 12px 20px;
+  padding: 13px 24px;
+}
+.nav__cta-group .btn--primary {
+  background: var(--yellow);
+  color: #1a0f3d;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.nav__cta-group .btn--primary:hover {
+  background: var(--yellow-bright);
 }
 .nav__cta-group--mobile {
   display: none;

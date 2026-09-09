@@ -8,9 +8,51 @@
   border-bottom: 1px solid var(--border-soft);
 }
 .cta-section--business {
-  background:
-    radial-gradient(700px 420px at 88% 12%, rgba(124, 92, 255, 0.16), transparent 60%),
-    var(--bg);
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 48vw, 840px);
+  background-image: linear-gradient(
+      90deg,
+      rgba(23, 13, 52, 0.95) 0%,
+      rgba(23, 13, 52, 0.88) 28%,
+      rgba(23, 13, 52, 0.55) 46%,
+      rgba(23, 13, 52, 0.15) 62%,
+      transparent 74%
+    ),
+    url('/start-bg.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+/* span wider so the text left-aligns with the hero / business sections */
+.cta-section--business > .container {
+  max-width: 1720px;
+}
+
+@media (max-width: 1024px) {
+  .cta-section--business {
+    background-image: linear-gradient(
+        90deg,
+        rgba(23, 13, 52, 0.96) 0%,
+        rgba(23, 13, 52, 0.9) 42%,
+        rgba(23, 13, 52, 0.6) 72%,
+        rgba(23, 13, 52, 0.4) 100%
+      ),
+      url('/start-bg.png');
+  }
+}
+
+@media (max-width: 720px) {
+  .cta-section--business {
+    min-height: auto;
+    background-image: linear-gradient(
+        180deg,
+        rgba(23, 13, 52, 0.8) 0%,
+        rgba(23, 13, 52, 0.92) 55%,
+        rgba(23, 13, 52, 0.97) 100%
+      ),
+      url('/start-bg.png');
+  }
 }
 
 .cta-section__inner {
@@ -54,6 +96,61 @@
 .cta-section__btn {
   font-size: 0.74rem;
   padding: 17px 30px;
+}
+
+/* value-prop strip (Verified Businesses · Flexible Work · Secure Payments) */
+.cta-features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 0;
+  margin-top: 44px;
+}
+.cta-feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 4px 30px;
+  position: relative;
+}
+.cta-feature:first-child {
+  padding-left: 0;
+}
+.cta-feature + .cta-feature::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 36px;
+  background: rgba(245, 242, 255, 0.22);
+}
+.cta-feature__icon {
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+}
+.cta-feature__icon svg {
+  width: 30px;
+  height: 30px;
+}
+.cta-feature__label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .cta-feature {
+    padding: 4px 18px;
+  }
+  .cta-feature__label {
+    font-size: 0.82rem;
+  }
 }
 
 /* ---- Welcome (freelance) variant ---- */

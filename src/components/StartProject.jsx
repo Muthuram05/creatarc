@@ -3,6 +3,44 @@ import QuestionnaireModal from './QuestionnaireModal.jsx'
 import { businessSteps } from '../data/businessForm.js'
 import './CtaSection.css'
 
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.7,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+}
+
+const IconVerified = () => (
+  <svg {...iconProps}>
+    <path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3z" />
+    <path d="M9 12l2 2 4-4" />
+  </svg>
+)
+
+const IconFlexible = () => (
+  <svg {...iconProps}>
+    <path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z" />
+  </svg>
+)
+
+const IconSecure = () => (
+  <svg {...iconProps}>
+    <circle cx="10" cy="8.5" r="3.2" />
+    <path d="M3.5 19c0-3 2.9-5 6.5-5 1.5 0 2.9.35 4 .95" />
+    <path d="M17.5 15.5v5" />
+    <path d="M15 18h5" />
+  </svg>
+)
+
+const CTA_FEATURES = [
+  { icon: <IconVerified />, label: ['Verified', 'Businesses'] },
+  { icon: <IconFlexible />, label: ['Flexible', 'Work'] },
+  { icon: <IconSecure />, label: ['Secure', 'Payments'] },
+]
+
 export default function StartProject() {
   const [open, setOpen] = useState(false)
 
@@ -11,9 +49,9 @@ export default function StartProject() {
       <div className="container welcome reveal">
         <p className="eyebrow">Let's Talk</p>
         <h2 className="display welcome__title">
-          <span className="welcome__emoji">🔥</span> Hey! Welcome to{' '}
-          <span className="accent-yellow">CreatARC!</span>{' '}
-          <span className="welcome__emoji">👋✨</span>
+          <span className="accent-yellow">Actionable</span>
+          <br />
+          Tasks.
         </h2>
 
         <div className="welcome__body">
@@ -51,6 +89,19 @@ export default function StartProject() {
         >
           Begin Onboarding →
         </button>
+
+        <ul className="cta-features">
+          {CTA_FEATURES.map((f) => (
+            <li key={f.label.join(' ')} className="cta-feature">
+              <span className="cta-feature__icon">{f.icon}</span>
+              <span className="cta-feature__label">
+                {f.label[0]}
+                <br />
+                {f.label[1]}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <QuestionnaireModal

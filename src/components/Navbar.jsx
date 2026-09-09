@@ -3,11 +3,11 @@ import Logo from './Logo.jsx'
 import './Navbar.css'
 
 const LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Studio', href: '#studio' },
-  { label: 'Careers', href: '#careers' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '#top' },
+  { label: 'For Businesses', href: '#business' },
+  { label: 'For Freelancers', href: '#careers' },
+  { label: 'How It Works', href: '#work' },
+  { label: 'About Us', href: '#studio' },
 ]
 
 export default function Navbar() {
@@ -25,7 +25,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <a href="#top" className="nav__logo">
-          <Logo />
+          <Logo withTagline />
         </a>
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
@@ -35,21 +35,15 @@ export default function Navbar() {
             </a>
           ))}
           <div className="nav__cta-group nav__cta-group--mobile">
-            <a href="#careers" className="btn btn--ghost" onClick={() => setOpen(false)}>
-              Join Us
-            </a>
             <a href="#contact" className="btn btn--primary" onClick={() => setOpen(false)}>
-              Work With Us
+              Post a Task →
             </a>
           </div>
         </nav>
 
         <div className="nav__cta-group">
-          <a href="#careers" className="btn btn--ghost">
-            Join Us
-          </a>
           <a href="#contact" className="btn btn--primary">
-            Work With Us
+            Post a Task →
           </a>
         </div>
 
