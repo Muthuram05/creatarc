@@ -47,48 +47,23 @@ export default function StartProject() {
   return (
     <section className="cta-section cta-section--business">
       <div className="container welcome reveal">
-        <p className="eyebrow">Let's Talk</p>
-        <h2 className="display welcome__title">
+        <p className="cta-eyebrow">
+          We Make Business Possibilities To
+          <span className="cta-eyebrow__line" aria-hidden="true" />
+        </p>
+
+        <h2 className="welcome__title">
           <span className="accent-yellow">Actionable</span>
           <br />
           Tasks.
         </h2>
 
-        <div className="welcome__body">
-          <p>Glad to have you here! 🚀</p>
-          <p>
-            You've officially connected with a team that believes{' '}
-            <strong>good ideas deserve great execution.</strong>
-          </p>
-          <p>
-            Tell us what you're looking to build, grow, or transform — we're here
-            to listen, collaborate, and make it happen. 💡🤝
-          </p>
-          <p>
-            No boring formalities. Just{' '}
-            <strong>ideas → strategy → execution → results.</strong> ⚡
-          </p>
-        </div>
-
-        <p className="welcome__sign">
-          So, let's get the conversation started!
+        <p className="welcome__lead">
+          Real businesses. Genuine projects.
           <br />
-          <span className="welcome__highlight-inline">
-            What are we creating together? 👀🔥
-          </span>
-          <br />
-          <span className="accent-yellow welcome__tagline">
-            Welcome to the CreatARC journey!
-          </span>{' '}
-          💜💛
+          Find the right task, showcase your skills, and grow your freelance
+          journey — with Creatarc.
         </p>
-
-        <button
-          className="btn btn--primary cta-section__btn"
-          onClick={() => setOpen(true)}
-        >
-          Begin Onboarding →
-        </button>
 
         <ul className="cta-features">
           {CTA_FEATURES.map((f) => (
@@ -102,6 +77,13 @@ export default function StartProject() {
             </li>
           ))}
         </ul>
+
+        <button
+          className="btn btn--primary welcome__cta"
+          onClick={() => setOpen(true)}
+        >
+          Explore Tasks →
+        </button>
       </div>
 
       <QuestionnaireModal
