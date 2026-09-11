@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import QuestionnaireModal from './QuestionnaireModal.jsx'
-import { businessSteps } from '../data/businessForm.js'
+import { freelanceSteps } from '../data/freelanceForm.js'
 import './CtaSection.css'
 
 const iconProps = {
@@ -89,9 +89,9 @@ export default function StartProject() {
       <QuestionnaireModal
         open={open}
         onClose={() => setOpen(false)}
-        title="Business Onboarding"
-        subtitle="Help us understand your business. Move through each section step by step — it takes about 5 minutes."
-        steps={businessSteps}
+        title="Freelancer Registration"
+        subtitle="This questionnaire helps CreatARC understand your professional profile, skills, availability, and working style. Please provide accurate and complete information."
+        steps={freelanceSteps}
       />
     </section>
   )

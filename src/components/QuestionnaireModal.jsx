@@ -22,6 +22,46 @@ function buildWhatsAppMessage(title, steps, answers) {
 
 function Field({ field, value, onChange }) {
   const id = `q-${field.name}`
+
+  // chip-style option pickers (single or multi choice)
+  if (field.type === 'multiselect' || field.type === 'choice') {
+    const multi = field.type === 'multiselect'
+    const selected = multi ? (Array.isArray(value) ? value : []) : value
+    const toggle = (o) => {
+      if (multi) {
+        onChange(
+          field.name,
+          selected.includes(o)
+            ? selected.filter((x) => x !== o)
+            : [...selected, o],
+        )
+      } else {
+        onChange(field.name, value === o ? '' : o)
+      }
+    }
+    return (
+      <div className="qfield">
+        <span className="qfield__label">{field.label}</span>
+        <div className="qchips" role={multi ? 'group' : 'radiogroup'}>
+          {field.options.map((o) => {
+            const on = multi ? selected.includes(o) : value === o
+            return (
+              <button
+                type="button"
+                key={o}
+                className={`qchip ${on ? 'is-on' : ''}`}
+                aria-pressed={on}
+                onClick={() => toggle(o)}
+              >
+                {o}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
   const common = {
     id,
     name: field.name,

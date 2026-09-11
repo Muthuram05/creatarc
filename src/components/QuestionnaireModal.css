@@ -164,6 +164,34 @@
   padding-right: 34px;
 }
 
+/* chip pickers (choice / multiselect) */
+.qchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.qchip {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.qchip:hover {
+  border-color: var(--yellow);
+  color: var(--text);
+}
+.qchip.is-on {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1a0f3d;
+}
+
 .qmodal__foot {
   display: flex;
   align-items: center;
