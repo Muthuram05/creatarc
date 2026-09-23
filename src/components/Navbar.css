@@ -29,24 +29,6 @@
   display: inline-flex;
   align-items: center;
 }
-.nav__logo .logo__word {
-  font-size: 1.35rem;
-}
-.nav__logo .logo__tagline {
-  position: relative;
-  margin-top: 3px;
-  padding-top: 4px;
-  font-size: 0.5rem;
-}
-.nav__logo .logo__tagline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 2px;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--yellow), rgba(245, 197, 24, 0.15));
-}
 
 .nav__links {
   display: flex;

@@ -130,6 +130,26 @@
   color: var(--text);
   line-height: 1.4;
 }
+.qfield__req {
+  color: var(--yellow);
+  font-weight: 700;
+}
+.qfield__error {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ff7a7a;
+}
+.qfield.is-error input,
+.qfield.is-error textarea,
+.qfield.is-error select {
+  border-color: #ff7a7a;
+}
+.qfield.is-error input:focus,
+.qfield.is-error textarea:focus,
+.qfield.is-error select:focus {
+  border-color: #ff7a7a;
+  box-shadow: 0 0 0 3px rgba(255, 122, 122, 0.16);
+}
 .qfield input,
 .qfield textarea,
 .qfield select {

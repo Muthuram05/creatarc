@@ -7,13 +7,13 @@ export const freelanceSteps = [
     key: '1',
     section: 'Personal & Contact Information',
     fields: [
-      { name: 'fullName', label: 'Full Name', type: 'text' },
+      { name: 'fullName', label: 'Full Name', type: 'text', required: true },
       { name: 'preferredName', label: 'Preferred Name', type: 'text' },
       { name: 'age', label: 'Age', type: 'text' },
-      { name: 'cityState', label: 'City & State', type: 'text' },
+      { name: 'cityState', label: 'City & State', type: 'text', required: true },
       { name: 'country', label: 'Country', type: 'text' },
-      { name: 'mobile', label: 'Mobile / WhatsApp Number', type: 'tel' },
-      { name: 'email', label: 'Professional Email', type: 'email' },
+      { name: 'mobile', label: 'Mobile / WhatsApp Number', type: 'tel', required: true },
+      { name: 'email', label: 'Professional Email', type: 'email', required: true },
     ],
   },
   {
@@ -24,11 +24,13 @@ export const freelanceSteps = [
         name: 'currentRole',
         label: 'What is your current professional role?',
         type: 'text',
+        required: true,
       },
       {
         name: 'skills',
         label: 'What skills or skill sets do you prefer?',
         type: 'multiselect',
+        required: true,
         options: [
           'Technical / Development',
           'Creative',
@@ -55,6 +57,7 @@ export const freelanceSteps = [
         name: 'workingStyle',
         label: 'Which working style do you prefer?',
         type: 'choice',
+        required: true,
         options: ['Independent Work', 'Team Collaboration', 'Both'],
       },
       {
@@ -62,6 +65,7 @@ export const freelanceSteps = [
         label:
           'What days of the week are you available to work on this project? (Select all that apply)',
         type: 'multiselect',
+        required: true,
         options: [
           'Monday',
           'Tuesday',
@@ -83,6 +87,7 @@ export const freelanceSteps = [
         name: 'workingTime',
         label: 'What is your preferred working time?',
         type: 'choice',
+        required: true,
         options: ['Morning', 'Afternoon', 'Evening', 'Night', 'Flexible'],
       },
       {
@@ -90,6 +95,7 @@ export const freelanceSteps = [
         label:
           'How many hours per day can you dedicate to this work? (Select one)',
         type: 'choice',
+        required: true,
         options: [
           '1–2 hours per day',
           '2–4 hours per day',

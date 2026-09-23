@@ -7,6 +7,7 @@ const CHANNELS = [
     title: 'The Creative Brief',
     copy: 'Conversations with founders, creative directors, and brand builders on what it actually takes to grow.',
     meta: 'Listen →',
+    href: '#studio',
   },
   {
     tag: 'YouTube',
@@ -14,6 +15,7 @@ const CHANNELS = [
     title: 'Creative Studio',
     copy: 'Behind-the-scenes production walkthroughs, brand teardowns, and creative process deep dives.',
     meta: 'Watch →',
+    href: 'https://www.youtube.com/channel/UCP2j8Ac7uCqoFrF5LDdBolg',
   },
   {
     tag: 'Instagram',
@@ -21,6 +23,7 @@ const CHANNELS = [
     title: '@creatarc',
     copy: 'Creative provocations, work-in-progress, and the thinking behind what we build.',
     meta: 'Follow →',
+    href: 'https://www.instagram.com/creatarc.in?igsi=MTlqOXF4YWIzNWNuaA==',
   },
 ]
 
@@ -42,15 +45,23 @@ export default function Studio() {
         </div>
 
         <div className="studio__grid">
-          {CHANNELS.map((c) => (
-            <a href="#studio" className="channel-card reveal" key={c.tag}>
-              <div className="channel-card__icon">{c.icon}</div>
-              <span className="channel-card__tag">{c.tag}</span>
-              <h3 className="channel-card__title">{c.title}</h3>
-              <p className="channel-card__copy">{c.copy}</p>
-              <span className="channel-card__meta">{c.meta}</span>
-            </a>
-          ))}
+          {CHANNELS.map((c) => {
+            const external = c.href.startsWith('http')
+            return (
+              <a
+                href={c.href}
+                className="channel-card reveal"
+                key={c.tag}
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+              >
+                <div className="channel-card__icon">{c.icon}</div>
+                <span className="channel-card__tag">{c.tag}</span>
+                <h3 className="channel-card__title">{c.title}</h3>
+                <p className="channel-card__copy">{c.copy}</p>
+                <span className="channel-card__meta">{c.meta}</span>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>

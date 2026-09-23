@@ -20,8 +20,29 @@ function buildWhatsAppMessage(title, steps, answers) {
   return lines.join('\n').trim()
 }
 
-function Field({ field, value, onChange }) {
+// A required answer is "blank" when nothing has been picked / typed.
+function isBlank(field, value) {
+  if (field.type === 'multiselect') return !Array.isArray(value) || value.length === 0
+  return !(value ?? '').toString().trim()
+}
+
+function FieldLabel({ field }) {
+  return (
+    <span className="qfield__label">
+      {field.label}
+      {field.required && (
+        <span className="qfield__req" aria-hidden="true">
+          {' '}
+          *
+        </span>
+      )}
+    </span>
+  )
+}
+
+function Field({ field, value, error, onChange }) {
   const id = `q-${field.name}`
+  const msg = error && <span className="qfield__error">This field is required.</span>
 
   // chip-style option pickers (single or multi choice)
   if (field.type === 'multiselect' || field.type === 'choice') {
@@ -40,8 +61,8 @@ function Field({ field, value, onChange }) {
       }
     }
     return (
-      <div className="qfield">
-        <span className="qfield__label">{field.label}</span>
+      <div className={`qfield ${error ? 'is-error' : ''}`}>
+        <FieldLabel field={field} />
         <div className="qchips" role={multi ? 'group' : 'radiogroup'}>
           {field.options.map((o) => {
             const on = multi ? selected.includes(o) : value === o
@@ -58,6 +79,7 @@ function Field({ field, value, onChange }) {
             )
           })}
         </div>
+        {msg}
       </div>
     )
   }
@@ -66,12 +88,13 @@ function Field({ field, value, onChange }) {
     id,
     name: field.name,
     value: value ?? '',
+    'aria-invalid': error ? 'true' : undefined,
     onChange: (e) => onChange(field.name, e.target.value),
   }
 
   return (
-    <label className="qfield" htmlFor={id}>
-      <span className="qfield__label">{field.label}</span>
+    <label className={`qfield ${error ? 'is-error' : ''}`} htmlFor={id}>
+      <FieldLabel field={field} />
       {field.type === 'textarea' ? (
         <textarea {...common} rows="3" placeholder="Your answer…" />
       ) : field.type === 'select' ? (
@@ -88,6 +111,7 @@ function Field({ field, value, onChange }) {
       ) : (
         <input {...common} type={field.type} placeholder="Your answer…" />
       )}
+      {msg}
     </label>
   )
 }
@@ -102,6 +126,7 @@ export default function QuestionnaireModal({
 }) {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState({})
+  const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [waUrl, setWaUrl] = useState('')
   const dialogRef = useRef(null)
@@ -112,6 +137,7 @@ export default function QuestionnaireModal({
     if (open) {
       setStep(0)
       setAnswers({})
+      setErrors({})
       setSubmitted(false)
       setWaUrl('')
     }
@@ -140,9 +166,34 @@ export default function QuestionnaireModal({
   const isLast = step === total - 1
   const progress = ((step + 1) / total) * 100
 
-  const setAnswer = (name, val) => setAnswers((a) => ({ ...a, [name]: val }))
+  const setAnswer = (name, val) => {
+    setAnswers((a) => ({ ...a, [name]: val }))
+    // clear a field's error as soon as the user starts answering it
+    setErrors((e) => {
+      if (!e[name]) return e
+      const next = { ...e }
+      delete next[name]
+      return next
+    })
+  }
 
   const goNext = () => {
+    // block advancing until every required field in this step is answered
+    const missing = current.fields.filter(
+      (f) => f.required && isBlank(f, answers[f.name]),
+    )
+    if (missing.length) {
+      setErrors(Object.fromEntries(missing.map((f) => [f.name, true])))
+      const first = document.getElementById(`q-${missing[0].name}`)
+      if (first) {
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        first.focus?.()
+      } else {
+        bodyRef.current?.scrollTo({ top: 0 })
+      }
+      return
+    }
+
     if (isLast) {
       const message = buildWhatsAppMessage(title, steps, answers)
       const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
@@ -156,6 +207,7 @@ export default function QuestionnaireModal({
     bodyRef.current?.scrollTo({ top: 0 })
   }
   const goBack = () => {
+    setErrors({})
     setStep((s) => Math.max(s - 1, 0))
     bodyRef.current?.scrollTo({ top: 0 })
   }
@@ -225,6 +277,7 @@ export default function QuestionnaireModal({
                   key={f.name}
                   field={f}
                   value={answers[f.name]}
+                  error={errors[f.name]}
                   onChange={setAnswer}
                 />
               ))}

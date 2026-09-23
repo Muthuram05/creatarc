@@ -1,59 +1,29 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   line-height: 1;
 }
 
-.logo__mark {
-  width: 2.15em;
-  height: 2.15em;
-  flex-shrink: 0;
+.logo__img {
   display: block;
-  color: var(--yellow);
+  height: 46px;
+  width: auto;
+  /* source artwork sits on black — screen blend drops the black background
+     so only the bright logo shows against the dark theme */
+  mix-blend-mode: screen;
+  user-select: none;
 }
 
-.logo__text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+/* Footer variant — larger lockup */
+.logo--lg .logo__img {
+  height: 84px;
 }
 
-.logo__word {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.logo__word-a {
-  color: var(--text);
-}
-.logo__word-b {
-  color: var(--yellow);
-}
-.logo__tld {
-  color: var(--yellow);
-  font-size: 0.62em;
-  text-transform: lowercase;
-  margin-left: 1px;
-}
-
-.logo__tagline {
-  font-family: var(--font-body);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding-left: 2px;
-}
-
-/* Footer variant — larger lockup with tagline */
-.logo--lg .logo__word {
-  font-size: 1.85rem;
-}
-.logo--lg .logo__mark {
-  width: 2.4em;
-  height: 2.4em;
+@media (max-width: 860px) {
+  .logo__img {
+    height: 40px;
+  }
+  .logo--lg .logo__img {
+    height: 72px;
+  }
 }
