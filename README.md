@@ -116,7 +116,7 @@ sequenceDiagram
 | **Code changed** | 18 files, +218 −46 | 7 files, +96 −18 |
 | **Agent tool calls** | 91 | 45 |
 | **Time** | ≈ 19 min before approval, ≈ 5 min after | ≈ 3 min before approval, ≈ 1 min after |
-| **Output tokens** | ≈ 12K in all, ≈ 1K after approval (high effort) | ≈under 2K for all 1k after approval (high effort) |
+| **Output tokens** | ≈ 12K in all, ≈ 1K after approval (high effort) | Under 2K in all, ≈ 1K after approval (high effort) |
 | **Result** | Merged. Production keeps today's values, so creatarc.in looks the same. With the site on PR #2's flag environment, turning a flag off in Flagsmith hides the section on refresh, with no redeploy. | Off in Production and Staging, on only in `pr-3`. The PR's preview (`npx vite --mode pr-3`) shows the new behaviour. |
 
 We also ran the same workflow on 2–3 other landing-page sites of 5–6 pages each, and token use was in the same range as on creatarc.in.
@@ -259,12 +259,15 @@ flags.json               the flags this repo uses, with owner and expiry
 docs/images/             screenshots from the demo video
 ```
 
-## Model compare with this skills
-| Model | Pr 2 | Pr 3 |
-| :--- | :---: | ---: |
-| claude opus 4.8 | 15k | 4k |
-| claude opus 5.5 | 12k | 2k |
-| codex astra 6 | 13k | 2.5k |
+## Output tokens by model
+
+The same two runs with the `flag-branches` skill on different coding agents: output tokens for the whole run.
+
+| Model | PR #2 (move to Flagsmith) | PR #3 (new feature) |
+| :--- | ---: | ---: |
+| Claude Opus 4.8 | ≈ 15K | ≈ 4K |
+| Claude Opus 5.5 | ≈ 12K | ≈ 2K |
+| Codex Astra 6 | ≈ 13K | ≈ 2.5K |
 
 
 ## What is real
