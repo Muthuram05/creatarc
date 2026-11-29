@@ -11,7 +11,11 @@ const ALL_LINKS = [
   { label: 'About Us', href: '#studio' },
 ]
 
-const LINKS = ALL_LINKS.filter((l) => FEATURES.careers || l.href !== '#careers')
+const LINKS = ALL_LINKS.filter(
+  (l) =>
+    (l.href !== '#business' || FEATURES.forBusinesses) &&
+    (l.href !== '#careers' || FEATURES.forFreelancers),
+)
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)

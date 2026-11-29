@@ -24,18 +24,18 @@ export default function App() {
       <main>
         <Hero />
         <Problem />
-        <Business />
+        {FEATURES.forBusinesses && <Business />}
         <Services />
         <StartProject />
         <Portfolio />
         <Studio />
-        {FEATURES.careers && <Careers />}
+        {FEATURES.forFreelancers && <Careers />}
         <Location />
         <Contact />
         <FinalCta />
       </main>
       <Footer />
-      {FEATURES.whatsappButton && <FloatingWhatsApp />}
+      <FloatingWhatsApp />
     </>
   )
 }
