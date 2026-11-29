@@ -31,9 +31,15 @@ Then, either way:
 6. **Hand off:** one comment on the PR with the flags, the ON/OFF table and any collision with another open PR.
 7. **Clean up:** when the PR closes, `pr-<n>` is deleted, and flags only an unmerged PR used are deleted too.
 
-```
-fb check   →  fb plan  →  ✋ yes  →  fb apply --confirm <hash>
-fb up <pr> →  fb test <pr>  →  fb report <pr> | gh pr comment  →  fb down <pr>
+```mermaid
+flowchart LR
+  A["fb check<br/>find switches"] --> B["fb plan"]
+  B --> C{"A person<br/>approves"}
+  C -- "fb apply --confirm hash" --> D["Flags created<br/>new ones off"]
+  D --> E["fb up PR<br/>pr-n cloned from Staging"]
+  E --> F["fb test PR<br/>every flag ON and OFF"]
+  F --> G["fb report PR<br/>one PR comment"]
+  G --> H["fb down PR<br/>pr-n deleted on close"]
 ```
 
 ## What it did on creatarc.in
@@ -50,6 +56,16 @@ fb up <pr> →  fb test <pr>  →  fb report <pr> | gh pr comment  →  fb down 
 | **Result** | Merged. Production keeps today's values, so creatarc.in looks the same. With the site on PR #2's flag environment, turning a flag off in Flagsmith hides the section on refresh, with no redeploy. | Off in Production and Staging, on only in `pr-3`. The PR's preview (`npx vite --mode pr-3`) shows the new behaviour. |
 
 We also ran the same workflow on 2–3 other landing-page sites of 5–6 pages each, and token use was in the same range as on creatarc.in.
+
+## Screenshots
+
+From the demo video.
+
+| | |
+|---|---|
+| ![creatarc.in, the live site](docs/images/live-site.jpg)<br>**A real, live site:** creatarc.in, with 200+ visits and 50–100 form submissions a month | ![The agent stops for approval](docs/images/approval.jpg)<br>**One approval:** the agent stops and asks before it creates any flag |
+| ![Every flag tested ON and OFF](docs/images/on-off-results.jpg)<br>**Every flag ON and OFF**, in PR #2's own environment | ![PR #3 check passed](docs/images/pr3-checks.jpg)<br>**The GitHub check on PR #3:** ON ✓ and OFF ✓, all checks passed |
+| ![No redeploy](docs/images/flip-no-redeploy.jpg)<br>**No redeploy:** turn `for_businesses` off in Flagsmith, refresh, the section is gone | ![Production OFF, pr-3 ON](docs/images/prod-vs-pr3.jpg)<br>**Off everywhere except its PR:** Production OFF, `pr-3` ON |
 
 ## How Flagsmith is used
 
@@ -112,6 +128,7 @@ flagsmith/               docker-compose.yml for self-hosted Flagsmith
 scripts/                 flagsmith-bootstrap.sh
 src/                     the creatarc.in site (React + Vite)
 flags.json               the flags this repo uses, with owner and expiry
+docs/images/             screenshots from the demo video
 ```
 
 ## Limits
@@ -120,3 +137,7 @@ flags.json               the flags this repo uses, with owner and expiry
 - Collision warnings read open PR diffs through `gh`.
 - The demo runs on self-hosted Flagsmith. Flagsmith Cloud works the same way through `FLAGSMITH_API_URL`.
 - creatarc.in in production uses the in-code fallbacks until `VITE_FLAGSMITH_ENVIRONMENT_KEY` and `VITE_FLAGSMITH_API_URL` point it at a hosted Flagsmith.
+
+## License
+
+The Flag Branches tooling is MIT licensed: `skills/flag-branches/`, `.github/`, `flagsmith/`, `scripts/`, `flags.json`, `src/flags.jsx` and `src/test/flag-state.jsx`. The creatarc.in website itself (its code, text and images) is © CreatARC, all rights reserved. See [LICENSE](LICENSE).
