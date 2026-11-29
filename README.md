@@ -10,6 +10,21 @@ Toggle Wars 2026 · **Track 03** Build on Open Source Flagsmith · **Track 04** 
 
 Built on a real, live site: [creatarc.in](https://www.creatarc.in), the website of CreatARC, a creative and business growth agency founded in Coimbatore. The site gets 200+ visits and 50–100 form submissions every month.
 
+## At a glance
+
+| | |
+|---|---|
+| **Real, live site** | creatarc.in: 200+ visits and 50–100 form submissions a month |
+| **Moved to Flagsmith** | 3 switches: 2 build-time env variables, and a WhatsApp number hardcoded in 5 files |
+| **New feature behind a flag** | 1, off in Production and on only in its own PR |
+| **Prompts / approvals** | 1 prompt and 1 human approval per run |
+| **ON/OFF runs** | PR #2: 7 suite runs, 28 passing tests · PR #3: 3 runs, 15 passing tests |
+| **GitHub check** | 2 m 19 s (PR #2) and 1 m 56 s (PR #3), including starting a throwaway self-hosted Flagsmith |
+| **Changing a switch** | Before: edit the env variable, redeploy, wait for the build. Now: flip it in Flagsmith and refresh |
+| **Compact output** | `fb test` prints 80 characters for a full ON/OFF run, where the same three `npm test` runs print about 990 (12× less to read) |
+| **Skill footprint** | ≈ 150 tokens always loaded, ≈ 780 when used |
+| **Safety refusals** | 4 of 4 unsafe actions refused; Production's served flags identical before and after |
+
 ## The problem
 
 1. **A switch change meant a redeploy.** On creatarc.in the For Businesses and For Freelancers sections were switched with build-time env variables (`VITE_FEATURE_FOR_BUSINESSES`, `VITE_FEATURE_FOR_FREELANCERS`). Hiding one meant editing the variable in Vercel, redeploying the whole site and waiting for the build. The WhatsApp number was hardcoded in 5 files.
@@ -44,6 +59,51 @@ flowchart LR
   G --> H["fb down PR<br/>pr-n deleted on close"]
 ```
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph dev["Developer machine"]
+    A["Coding agent<br/>flag-branches skill"] --> B["fb<br/>scripts/fb.mjs"]
+  end
+  B -- "Flagsmith CLI v2" --> FS[("Self-hosted Flagsmith<br/>Docker Compose")]
+  FS --- P["Production<br/>never written by fb"]
+  FS --- S["Staging<br/>base for every PR"]
+  FS --- N["pr-n<br/>one per open PR"]
+  subgraph gh["GitHub"]
+    PR["Pull request"] --> GA["Flag Branches check"]
+    GA --> TF[("Throwaway self-hosted<br/>Flagsmith in the runner")]
+  end
+  B -- "one PR comment" --> PR
+  APP["creatarc.in<br/>React + flagsmith SDK"] -- "useFlag / useConfig" --> FS
+```
+
+## The life of a pull request
+
+```mermaid
+sequenceDiagram
+  actor Dev as Developer
+  participant Ag as Agent + fb
+  participant FS as Self-hosted Flagsmith
+  participant GH as GitHub
+  Dev->>Ag: one prompt
+  Ag->>Ag: find switches, wire useFlag / useConfig, write tests
+  Ag->>Dev: fb plan: "creates N features in every environment" + hash
+  Dev->>Ag: approve
+  Ag->>FS: fb apply --confirm hash (new flags off)
+  Ag->>FS: fb up n: clone Staging into pr-n
+  loop every flag
+    Ag->>FS: ON in pr-n, then eval --js
+    Ag->>Ag: npm test against that state
+    Ag->>FS: OFF in pr-n, then eval --js
+    Ag->>Ag: npm test against that state
+  end
+  Ag->>GH: open the PR with one ON/OFF comment
+  GH->>GH: the check reruns everything on a throwaway Flagsmith
+  Dev->>GH: merge or close
+  Ag->>FS: fb down n: delete pr-n
+```
+
 ## What it did on creatarc.in
 
 | | Moving to Flagsmith ([PR #2](https://github.com/Muthuram05/creatarc/pull/2), merged) | New feature ([PR #3](https://github.com/Muthuram05/creatarc/pull/3), draft) |
@@ -52,7 +112,9 @@ flowchart LR
 | **Flags** | `for_businesses`, `for_freelancers` (toggles, were build-time env variables) and `whatsapp_number` (remote config, was hardcoded in 5 files) | `post_task_opens_questionnaire` (toggle, off by default): Post a Task opens the business questionnaire instead of scrolling to Contact |
 | **Human approvals** | 1 (`fb apply --confirm <hash>`) | 1 |
 | **ON/OFF tests** | Baseline plus every flag ON and OFF: ✅ 4 passed each | Baseline plus ON and OFF: ✅ 5 passed each |
-| **GitHub check** | Passed, on a throwaway self-hosted Flagsmith | Passed |
+| **GitHub check** | Passed in 2 m 19 s, on a throwaway self-hosted Flagsmith | Passed in 1 m 56 s |
+| **Code changed** | 18 files, +218 −46 | 7 files, +96 −18 |
+| **Agent tool calls** | 91 | 45 |
 | **Time** | ≈ 19 min before approval, ≈ 5 min after | ≈ 3 min before approval, ≈ 1 min after |
 | **Output tokens** | ≈ 58K in all, ≈ 11K after approval (extra-high effort) | ≈ 13K in all, under 2K after approval (low effort) |
 | **Result** | Merged. Production keeps today's values, so creatarc.in looks the same. With the site on PR #2's flag environment, turning a flag off in Flagsmith hides the section on refresh, with no redeploy. | Off in Production and Staging, on only in `pr-3`. The PR's preview (`npx vite --mode pr-3`) shows the new behaviour. |
@@ -68,6 +130,70 @@ From the demo video.
 | ![creatarc.in, the live site](docs/images/live-site.jpg)<br>**A real, live site:** creatarc.in, with 200+ visits and 50–100 form submissions a month | ![The agent stops for approval](docs/images/approval.jpg)<br>**One approval:** the agent stops and asks before it creates any flag |
 | ![Every flag tested ON and OFF](docs/images/on-off-results.jpg)<br>**Every flag ON and OFF**, in PR #2's own environment | ![PR #3 check passed](docs/images/pr3-checks.jpg)<br>**The GitHub check on PR #3:** ON ✓ and OFF ✓, all checks passed |
 | ![No redeploy](docs/images/flip-no-redeploy.jpg)<br>**No redeploy:** turn `for_businesses` off in Flagsmith, refresh, the section is gone | ![Production OFF, pr-3 ON](docs/images/prod-vs-pr3.jpg)<br>**Off everywhere except its PR:** Production OFF, `pr-3` ON |
+
+## How we tested it
+
+Five layers, from the app's own tests up to the live site. Everything below was run for real; the commands to repeat it are in [Run it yourself](#run-it-yourself).
+
+```mermaid
+flowchart TB
+  T1["1. App tests that follow the flag"] --> T2["2. ON/OFF matrix in pr-n"]
+  T2 --> T3["3. GitHub check on a throwaway Flagsmith"]
+  T3 --> T4["4. Safety refusals"]
+  T4 --> T5["5. The live site: flip, refresh, no redeploy"]
+```
+
+### 1. App tests that follow the flag
+
+`src/App.test.jsx` has one test per flag. Each test reads the flag state of the run it is in (`renderWithFlags` from `src/test/flag-state.jsx`, fed by `flagsmith eval --js`), so the same test checks both paths:
+
+| Test | ON | OFF |
+|---|---|---|
+| `for_businesses` shows or hides the Business section and its nav link | section and link present | both absent |
+| `for_freelancers` shows or hides the Careers section and its nav link | section and link present | both absent |
+| `whatsapp_number` drives every WhatsApp link | every link uses the configured number | the in-code fallback number |
+| `post_task_opens_questionnaire` controls what Post a Task does (PR #3) | opens the business questionnaire | scrolls to Contact, as today |
+| Sections that are not behind a flag always render | ✓ | ✓ |
+
+### 2. The ON/OFF matrix
+
+`fb test <pr>` turns each flag ON in `pr-n`, asks Flagsmith what it really serves (`eval --js`), runs `npm test` against that state, then does the same with the flag OFF. It restores every flag afterwards, even if a run fails, and exits 4 if any run fails.
+
+| PR | Suite runs | Tests passed | Result |
+|---|---|---|---|
+| #2 (3 flags) | baseline + 3 flags × ON/OFF = 7 | 28 | ✅ all pass |
+| #3 (1 flag) | baseline + 1 flag × ON/OFF = 3 | 15 | ✅ all pass |
+| #3, rerun for this README | 3 | 15 | ✅ in 16 s, flag restored to ON in `pr-3` |
+
+What the agent reads after a full run is two lines:
+
+```
+pr-3 baseline  pass (5 passed)
+post_task_opens_questionnaire  ON pass  OFF pass
+```
+
+### 3. The GitHub check
+
+On every pull request, `.github/workflows/flag-branches.yml` starts self-hosted Flagsmith with Docker Compose inside the runner, bootstraps it, creates the flags, runs the same ON/OFF matrix and edits one comment on the PR. It needs no account and no secrets. Both PRs passed on the first run: 2 m 19 s for PR #2 and 1 m 56 s for PR #3.
+
+### 4. Safety refusals
+
+We tried to make `fb` do unsafe things against the real self-hosted Flagsmith. Production's served flag state was hashed before and after, and it did not change.
+
+| What we tried | What `fb` said | Exit |
+|---|---|---|
+| Create flags with a plan hash nobody approved | `refusing: run fb plan, get a human's approval, then pass --confirm cab2d7b7` | 3 |
+| Write flags in `pr-900`, an environment fb did not create | `refusing to change "pr-900": fb only writes to pr-<n> environments it created` | 3 |
+| Add a PR flag that defaults to on | `a flag added by a PR must default to false` | 2 |
+| Pass something that is not a PR number | `pass the pull request number, e.g. fb up 12` | 1 |
+
+`fb` takes a PR number, never an environment name, so there is no way to point it at Production.
+
+### 5. The live site
+
+- **No redeploy:** with the site on PR #2's environment, turning `for_businesses` off in Flagsmith hid the section on refresh. Turning both off hid both, and turning them back on was one click.
+- **The new feature:** on PR #3's preview (`pr-3`), Post a Task opens the business questionnaire. Production still scrolls to Contact.
+- **Nothing changed for visitors:** after PR #2 merged, creatarc.in looks exactly as before.
 
 ## How Flagsmith is used
 
@@ -132,6 +258,13 @@ src/                     the creatarc.in site (React + Vite)
 flags.json               the flags this repo uses, with owner and expiry
 docs/images/             screenshots from the demo video
 ```
+
+## What is real
+
+- **The site, the PRs and the checks are real and public:** creatarc.in, [PR #2](https://github.com/Muthuram05/creatarc/pull/2) (merged) and [PR #3](https://github.com/Muthuram05/creatarc/pull/3) (open), each with the bot's ON/OFF comment.
+- **Flagsmith is really self-hosted:** locally with Docker Compose, and a fresh throwaway instance in every GitHub check.
+- **Numbers come from the runs themselves:** times and tokens from the agent session logs, test counts from the PR comments, check times from GitHub Actions.
+- **Not done yet:** creatarc.in in production still uses the in-code fallbacks. Pointing it at a hosted Flagsmith is two environment variables.
 
 ## Limits
 
