@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { fireEvent } from '@testing-library/react'
 import App from './App.jsx'
 import { WHATSAPP_NUMBER } from './config/contact.js'
 import { configValue, isOn, renderWithFlags } from './test/flag-state.jsx'
@@ -27,6 +28,26 @@ describe('CreatARC site', () => {
     const on = isOn('for_freelancers', true)
     expect(Boolean(container.querySelector('section#careers'))).toBe(on)
     expect(Boolean(container.querySelector('.nav__links a[href="#careers"]'))).toBe(on)
+  })
+
+  it('post_task_opens_questionnaire controls what a Post a Task button does', () => {
+    const { container } = renderWithFlags(<App />)
+    const on = isOn('post_task_opens_questionnaire', false)
+
+    // No questionnaire is open until a button is clicked.
+    expect(document.querySelector('.qmodal [role="dialog"]')).toBeNull()
+
+    const postTask = [...container.querySelectorAll('a.btn--primary')].find((a) =>
+      a.textContent.includes('Post a Task'),
+    )
+    expect(postTask, 'a Post a Task button').toBeTruthy()
+    // OFF: it stays an in-page anchor to the Contact section.
+    expect(postTask.getAttribute('href')).toBe('#contact')
+
+    fireEvent.click(postTask)
+
+    // ON: clicking opens the business questionnaire; OFF: it does not.
+    expect(Boolean(document.querySelector('.qmodal [role="dialog"]'))).toBe(on)
   })
 
   it('whatsapp_number drives every WhatsApp link', () => {
