@@ -1,10 +1,6 @@
+import { useConfig } from '../flags.jsx'
+import { WHATSAPP_NUMBER } from '../config/contact.js'
 import './Careers.css'
-
-const WA = '917448609321'
-const waLink = (taskId) =>
-  `https://wa.me/${WA}?text=${encodeURIComponent(
-    `Hi CreatARC, I'd like to apply for task ${taskId}. Here's my portfolio:`,
-  )}`
 
 const TASKS = [
   {
@@ -44,6 +40,12 @@ const STEPS = [
 ]
 
 export default function Careers() {
+  const waNumber = useConfig('whatsapp_number', WHATSAPP_NUMBER)
+  const waLink = (taskId) =>
+    `https://wa.me/${waNumber}?text=${encodeURIComponent(
+      `Hi CreatARC, I'd like to apply for task ${taskId}. Here's my portfolio:`,
+    )}`
+
   return (
     <section id="careers" className="careers">
       <div className="container">

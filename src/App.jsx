@@ -13,10 +13,12 @@ import FinalCta from './components/FinalCta.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
 import useReveal from './hooks/useReveal.js'
-import { FEATURES } from './config/features.js'
+import { useFlag } from './flags.jsx'
 
 export default function App() {
   useReveal()
+  const forBusinesses = useFlag('for_businesses', true)
+  const forFreelancers = useFlag('for_freelancers', true)
 
   return (
     <>
@@ -24,12 +26,12 @@ export default function App() {
       <main>
         <Hero />
         <Problem />
-        {FEATURES.forBusinesses && <Business />}
+        {forBusinesses && <Business />}
         <Services />
         <StartProject />
         <Portfolio />
         <Studio />
-        {FEATURES.forFreelancers && <Careers />}
+        {forFreelancers && <Careers />}
         <Location />
         <Contact />
         <FinalCta />
