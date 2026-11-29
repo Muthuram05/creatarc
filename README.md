@@ -279,12 +279,27 @@ docs/images/             screenshots from the demo video
 
 The same two runs with the `flag-branches` skill on different coding agents: output tokens for the whole run.
 
-| Model | PR #2 (move to Flagsmith) | PR #3 (new feature) |
-| :--- | ---: | ---: |
-| Claude Opus 4.8 | ≈ 15K | ≈ 4K |
-| Claude Opus 5.5 | ≈ 12K | ≈ 2K |
-| Codex Astra 6 | ≈ 13K | ≈ 2.5K |
+| Model | PR #2 (move to Flagsmith) | PR #3 (new feature) | Cost |
+| :--- | ---: | ---: | ---: |
+| Claude Opus 4.8 | ≈ 15K | ≈ 4K | $0.30 |
+| Claude Opus 5.5 | ≈ 12K | ≈ 2K | $0.25  |
+| Codex Astra 6 | ≈ 13K | ≈ 2.5K | $0.60  |  
 
+
+## With Agnet skills vs Without
+
+| Model | With Skills | Without |
+| :--- | ---: | ---: | 
+| Claude Opus 4.8 | ≈ 15K | ≈ 40k |
+| Claude Opus 5.5 | ≈ 12K | ≈ 30K |
+| Codex Astra 6 | ≈ 13K | ≈ 30K | 
+
+## How Flag Branches keeps token use low
+
+1. **Loads little:** about 150 tokens are always loaded; the full skill (about 780 tokens) loads only when it's used.
+2. **Fewer turns:** one `fb` command replaces 5–10 Flagsmith CLI calls, and since every turn re-reads the whole conversation, fewer turns saves the most.
+3. **Short output:** `fb test` prints about 80 characters for a full ON/OFF run, where the same raw test runs print about 990, and `--json --jq` trims Flagsmith's JSON before the agent reads it.
+4. **No exploring:** the agent doesn't have to learn the CLI; `fb` does the safety checks and the ON/OFF test loop, so the agent writes less.
 
 ## What is real
 
