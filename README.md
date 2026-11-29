@@ -4,7 +4,9 @@
 
 Toggle Wars 2026 · **Track 03** Build on Open Source Flagsmith · **Track 04** Flagsmith Agent Skills
 
-Demo video (2:30): _link added before submission_
+**Demo video (2:30): https://youtu.be/VJGC1NauY9I**
+
+[![Watch the Flag Branches demo](docs/images/video-thumbnail.jpg)](https://youtu.be/VJGC1NauY9I)
 
 Built on a real, live site: [creatarc.in](https://www.creatarc.in), the website of CreatARC, a creative and business growth agency founded in Coimbatore. The site gets 200+ visits and 50–100 form submissions every month.
 
