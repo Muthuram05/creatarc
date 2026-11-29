@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useConfig } from '../flags.jsx'
+import { WHATSAPP_NUMBER } from '../config/contact.js'
 import './QuestionnaireModal.css'
 
 // Build a readable WhatsApp message from the filled-in answers, grouped by
@@ -122,8 +124,9 @@ export default function QuestionnaireModal({
   title,
   subtitle,
   steps,
-  whatsappNumber = '917448609321',
+  whatsappNumber,
 }) {
+  const waNumber = useConfig('whatsapp_number', whatsappNumber ?? WHATSAPP_NUMBER)
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState({})
   const [errors, setErrors] = useState({})
@@ -196,7 +199,7 @@ export default function QuestionnaireModal({
 
     if (isLast) {
       const message = buildWhatsAppMessage(title, steps, answers)
-      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`
       setWaUrl(url)
       // Opened inside the click gesture so browsers don't block it.
       window.open(url, '_blank', 'noopener,noreferrer')

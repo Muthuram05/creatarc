@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useConfig } from '../flags.jsx'
+import { WHATSAPP_NUMBER } from '../config/contact.js'
 import './Contact.css'
 
 const SERVICE_OPTIONS = [
@@ -9,8 +11,16 @@ const SERVICE_OPTIONS = [
   'Not Sure Yet',
 ]
 
+// Render the dialable number as "+91 74486 09321" when it is a 12-digit
+// country-code + 10-digit number; otherwise fall back to a plain "+<digits>".
+const formatPhone = (num) => {
+  const m = /^(\d{2})(\d{5})(\d{5})$/.exec(num)
+  return m ? `+${m[1]} ${m[2]} ${m[3]}` : `+${num}`
+}
+
 export default function Contact() {
   const [sent, setSent] = useState(false)
+  const waNumber = useConfig('whatsapp_number', WHATSAPP_NUMBER)
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -43,7 +53,7 @@ export default function Contact() {
             </li>
             <li>
               <span className="contact__detail-label">Phone</span>
-              <a href="tel:+917448609321">+91 74486 09321</a>
+              <a href={`tel:+${waNumber}`}>{formatPhone(waNumber)}</a>
             </li>
             <li>
               <span className="contact__detail-label">Studio</span>
@@ -52,7 +62,7 @@ export default function Contact() {
           </ul>
 
           <a
-            href="https://wa.me/917448609321"
+            href={`https://wa.me/${waNumber}`}
             target="_blank"
             rel="noreferrer"
             className="btn btn--green contact__wa"

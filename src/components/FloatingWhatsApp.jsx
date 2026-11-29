@@ -1,15 +1,17 @@
+import { useConfig } from '../flags.jsx'
+import { WHATSAPP_NUMBER } from '../config/contact.js'
 import './FloatingWhatsApp.css'
 
-const WA_NUMBER = '917448609321'
 const WA_TEXT = encodeURIComponent(
   "Hi CreatARC, I'd like to know more about working with you.",
 )
 
 export default function FloatingWhatsApp() {
+  const waNumber = useConfig('whatsapp_number', WHATSAPP_NUMBER)
   return (
     <a
       className="fab-wa"
-      href={`https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`}
+      href={`https://wa.me/${waNumber}?text=${WA_TEXT}`}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with CreatARC on WhatsApp"

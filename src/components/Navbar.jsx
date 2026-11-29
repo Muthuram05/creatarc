@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
-import { FEATURES } from '../config/features.js'
+import { useFlag } from '../flags.jsx'
 import './Navbar.css'
 
 const ALL_LINKS = [
@@ -11,15 +11,18 @@ const ALL_LINKS = [
   { label: 'About Us', href: '#studio' },
 ]
 
-const LINKS = ALL_LINKS.filter(
-  (l) =>
-    (l.href !== '#business' || FEATURES.forBusinesses) &&
-    (l.href !== '#careers' || FEATURES.forFreelancers),
-)
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const forBusinesses = useFlag('for_businesses', true)
+  const forFreelancers = useFlag('for_freelancers', true)
+
+  // Hide a nav link together with the section it opens.
+  const LINKS = ALL_LINKS.filter(
+    (l) =>
+      (l.href !== '#business' || forBusinesses) &&
+      (l.href !== '#careers' || forFreelancers),
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)

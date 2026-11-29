@@ -1,4 +1,6 @@
 import Logo from './Logo.jsx'
+import { useConfig } from '../flags.jsx'
+import { WHATSAPP_NUMBER } from '../config/contact.js'
 import './Footer.css'
 
 const ICONS = {
@@ -20,7 +22,7 @@ const SOCIALS = [
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/creatarc.in?igsi=MTlqOXF4YWIzNWNuaA==' },
   { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/channel/UCP2j8Ac7uCqoFrF5LDdBolg' },
   { label: 'Email', icon: 'email', href: 'mailto:creatarc.in@gmail.com' },
-  { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/917448609321' },
+  { label: 'WhatsApp', icon: 'whatsapp' },
 ]
 
 const COLS = [
@@ -47,6 +49,10 @@ const COLS = [
 ]
 
 export default function Footer() {
+  const waNumber = useConfig('whatsapp_number', WHATSAPP_NUMBER)
+  const socialHref = (s) =>
+    s.icon === 'whatsapp' ? `https://wa.me/${waNumber}` : s.href
+
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -64,7 +70,7 @@ export default function Footer() {
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
-                href={s.href}
+                href={socialHref(s)}
                 target={s.icon === 'email' ? undefined : '_blank'}
                 rel="noreferrer"
                 className="footer__social-link"

@@ -1,0 +1,31 @@
+{
+  "base": "Staging",
+  "production": "Production",
+  "test": "npm test --silent",
+  "flags": [
+    {
+      "name": "for_businesses",
+      "type": "toggle",
+      "default": true,
+      "owner": "ops",
+      "expires": "never",
+      "why": "Show/hide the For Businesses section and its nav link without a deploy (was VITE_FEATURE_FOR_BUSINESSES)"
+    },
+    {
+      "name": "for_freelancers",
+      "type": "toggle",
+      "default": true,
+      "owner": "ops",
+      "expires": "never",
+      "why": "Show/hide the For Freelancers (Careers) section and its nav link when hiring opens/closes (was VITE_FEATURE_FOR_FREELANCERS)"
+    },
+    {
+      "name": "whatsapp_number",
+      "type": "config",
+      "value": "917448609321",
+      "owner": "ops",
+      "expires": "never",
+      "why": "Business WhatsApp/contact number, was hardcoded in 5 files"
+    }
+  ]
+}
