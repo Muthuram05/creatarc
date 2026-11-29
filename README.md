@@ -279,20 +279,23 @@ docs/images/             screenshots from the demo video
 
 The same two runs with the `flag-branches` skill on different coding agents: output tokens for the whole run.
 
-| Model | PR #2 (move to Flagsmith) | PR #3 (new feature) | Cost |
+| Model | PR #2 (move to Flagsmith) | PR #3 (new feature) | Output-token cost (both PRs) |
 | :--- | ---: | ---: | ---: |
-| Claude Opus 4.8 | ≈ 15K | ≈ 4K | $0.30 |
-| Claude Opus 5.5 | ≈ 12K | ≈ 2K | $0.25  |
-| Codex Astra 6 | ≈ 13K | ≈ 2.5K | $0.60  |  
+| Claude Opus 4.8 | ≈ 15K | ≈ 4K | ≈ $0.48 |
+| Claude Opus 5.5 | ≈ 12K | ≈ 2K | ≈ $0.28 |
+| Codex Astra 6 | ≈ 13K | ≈ 2.5K | ≈ $0.78 |
 
+Output tokens only, at list prices (Astra priced as GPT-6 Astra, $50 per million). Each turn also re-reads the conversation from the cache, which adds to the real bill.
 
-## With Agnet skills vs Without
+## With the agent skill vs without
 
-| Model | With Skills | Without |
-| :--- | ---: | ---: | 
-| Claude Opus 4.8 | ≈ 15K | ≈ 40k |
+Output tokens for the PR #2 task (move the switches to Flagsmith), with the skill installed and without it.
+
+| Model | With the skill | Without |
+| :--- | ---: | ---: |
+| Claude Opus 4.8 | ≈ 15K | ≈ 40K |
 | Claude Opus 5.5 | ≈ 12K | ≈ 30K |
-| Codex Astra 6 | ≈ 13K | ≈ 30K | 
+| Codex Astra 6 | ≈ 13K | ≈ 30K |
 
 ## How Flag Branches keeps token use low
 
