@@ -219,7 +219,7 @@ We tried to make `fb` do unsafe things against the real self-hosted Flagsmith. P
 | | |
 |---|---|
 | **Completes the whole job** | From finding hardcoded settings to wiring the code, writing tests, creating flags, the PR environment, ON/OFF runs, the PR comment and cleanup. |
-| **Token efficiency** | About 150 tokens are always loaded (name and description) and about 780 when the skill is used. The migration and React guides (about 450 tokens each) load only when needed. `fb` prints a few lines per step instead of raw JSON. The demo runs used ≈ 58K and ≈ 13K output tokens in all; see the table above. |
+| **Token efficiency** | About 150 tokens are always loaded (name and description) and about 780 when the skill is used. The migration and React guides (about 450 tokens each) load only when needed. `fb` prints a few lines per step instead of raw JSON. The demo runs used ≈ 12k for all 2k after approval in opus 5.5, 13k for all 2.5k after approval in codex astra 6   |
 | **Creative CLI use** | `environment clone` makes a flag branch per PR. `eval --js` turns real Flagsmith evaluation into test fixtures. Environment descriptions mark what fb owns. |
 | **Safety around production** | Flag states are written only in `pr-<n>` environments fb created, so other environments are refused with exit 3. Creating features needs the hash of the plan the human saw. PR flags must default to off. Unmerged PR flags are deleted only if they are off in Production. Launching in Production stays a human decision. |
 
