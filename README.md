@@ -116,7 +116,7 @@ sequenceDiagram
 | **Code changed** | 18 files, +218 −46 | 7 files, +96 −18 |
 | **Agent tool calls** | 91 | 45 |
 | **Time** | ≈ 19 min before approval, ≈ 5 min after | ≈ 3 min before approval, ≈ 1 min after |
-| **Output tokens** | ≈ 10K in all, ≈ 1K after approval (high effort) | ≈under 2K after approval (high effort) |
+| **Output tokens** | ≈ 10K in all, ≈ 1K after approval (high effort) | ≈under 2K for all 1k after approval (high effort) |
 | **Result** | Merged. Production keeps today's values, so creatarc.in looks the same. With the site on PR #2's flag environment, turning a flag off in Flagsmith hides the section on refresh, with no redeploy. | Off in Production and Staging, on only in `pr-3`. The PR's preview (`npx vite --mode pr-3`) shows the new behaviour. |
 
 We also ran the same workflow on 2–3 other landing-page sites of 5–6 pages each, and token use was in the same range as on creatarc.in.
