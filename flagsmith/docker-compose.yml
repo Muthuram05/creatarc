@@ -1,0 +1,54 @@
+# Self-hosted Flagsmith for local development and the Flag Branches demo.
+# Start:  docker compose -f flagsmith/docker-compose.yml up -d
+# Then:   scripts/flagsmith-bootstrap.sh   (creates the admin user, organisation, project and API key)
+# UI and API: http://localhost:8070 (set FLAGSMITH_PORT to change it)
+name: flagsmith
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flagsmith
+      POSTGRES_PASSWORD: flagsmith
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flagsmith -d flagsmith"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  flagsmith:
+    image: flagsmith/flagsmith:latest
+    environment: &flagsmith-env
+      DATABASE_URL: postgresql://flagsmith:flagsmith@postgres:5432/flagsmith
+      DJANGO_ALLOWED_HOSTS: "*"
+      DJANGO_SECRET_KEY: local-dev-only-not-a-secret
+      ENVIRONMENT: local
+      FLAGSMITH_DOMAIN: localhost:${FLAGSMITH_PORT:-8070}
+      ALLOW_REGISTRATION_WITHOUT_INVITE: "true"
+      PREVENT_SIGNUP: "false"
+      USE_POSTGRES_FOR_ANALYTICS: "true"
+      TASK_RUN_METHOD: TASK_PROCESSOR
+    ports:
+      - "${FLAGSMITH_PORT:-8070}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  task-processor:
+    image: flagsmith/flagsmith:latest
+    command: run-task-processor
+    environment: *flagsmith-env
+    depends_on:
+      flagsmith:
+        condition: service_healthy
+
+volumes:
+  pgdata:

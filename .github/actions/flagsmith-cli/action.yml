@@ -1,0 +1,22 @@
+name: Install the flags CLI
+description: Downloads a pinned CLI release, checks its checksum and puts it on PATH.
+inputs:
+  version:
+    description: CLI version without the leading v
+    default: 2.0.0
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP"
+        asset="flagsmith_${VERSION}_linux_amd64.tar.gz"
+        gh release download "v${VERSION}" --repo Flagsmith/flagsmith-cli --pattern "$asset" --pattern checksums.txt --clobber
+        grep " ${asset}\$" checksums.txt | sha256sum -c -
+        tar -xzf "$asset" flagsmith
+        sudo install -m 0755 flagsmith /usr/local/bin/flagsmith
+        flagsmith --version

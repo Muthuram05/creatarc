@@ -1,0 +1,105 @@
+# Flag Branches: every pull request gets its flags tested ON and OFF against real Flagsmith.
+#
+# Default: each run starts a throwaway self-hosted Flagsmith in the runner
+# (flagsmith/docker-compose.yml), so it needs no account and no secrets.
+#
+# Long-lived Flagsmith (self-hosted or Cloud): set the repository variable FB_LONG_LIVED=true
+# and the secret FB_FLAGSMITH_ENV to the contents of a flagsmith/.env.local file. Then the PR's pr-<n> environment
+# stays up for previews, is deleted when the PR closes, and creating new features
+# waits for approval on the GitHub environment "flagsmith-apply" (add required reviewers).
+name: Flag Branches
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: flag-branches-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  PR: ${{ github.event.pull_request.number }}
+  FLAGSMITH_CLI_VERSION: 2.0.0
+  LONG_LIVED: ${{ vars.FB_LONG_LIVED == 'true' }}
+
+jobs:
+  apply:
+    # Creating features is project-wide, so on a long-lived instance a person approves it.
+    if: vars.FB_LONG_LIVED == 'true' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: flagsmith-apply
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flagsmith-cli
+      - name: Create missing features
+        env:
+          FB_FLAGSMITH_ENV: ${{ secrets.FB_FLAGSMITH_ENV }}
+        run: |
+          printf '%s\n' "$FB_FLAGSMITH_ENV" > flagsmith/.env.local
+          fb() { node skills/flag-branches/scripts/fb.mjs "$@"; }
+          fb plan
+          hash=$(fb plan | sed -n 's/^PLAN \([0-9a-f]*\).*/\1/p')
+          if [ -n "$hash" ]; then fb apply --confirm "$hash"; fi
+
+  test:
+    needs: apply
+    if: ${{ !cancelled() && github.event.action != 'closed' && contains(fromJSON('["success","skipped"]'), needs.apply.result) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/flagsmith-cli
+
+      - name: Flag server (long-lived)
+        if: env.LONG_LIVED == 'true'
+        env:
+          FB_FLAGSMITH_ENV: ${{ secrets.FB_FLAGSMITH_ENV }}
+        run: printf '%s\n' "$FB_FLAGSMITH_ENV" > flagsmith/.env.local
+
+      - name: Flag server (throwaway, self-hosted in this runner)
+        if: env.LONG_LIVED != 'true'
+        run: |
+          docker compose -f flagsmith/docker-compose.yml up -d --wait
+          scripts/flagsmith-bootstrap.sh
+          fb() { node skills/flag-branches/scripts/fb.mjs "$@"; }
+          hash=$(fb plan | sed -n 's/^PLAN \([0-9a-f]*\).*/\1/p')
+          if [ -n "$hash" ]; then fb apply --confirm "$hash"; fi   # safe: this instance dies with the job
+          echo "FB_EPHEMERAL=1" >> "$GITHUB_ENV"
+
+      - name: PR environment and ON/OFF tests
+        run: |
+          fb() { node skills/flag-branches/scripts/fb.mjs "$@"; }
+          fb check
+          fb up "$PR"
+          fb test "$PR"
+
+      - name: Comment on the PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node skills/flag-branches/scripts/fb.mjs report "$PR" > report.md
+          gh pr comment "$PR" --edit-last --body-file report.md 2>/dev/null || gh pr comment "$PR" --body-file report.md
+
+  cleanup:
+    if: vars.FB_LONG_LIVED == 'true' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flagsmith-cli
+      - name: Delete the PR environment
+        env:
+          FB_FLAGSMITH_ENV: ${{ secrets.FB_FLAGSMITH_ENV }}
+          MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          printf '%s\n' "$FB_FLAGSMITH_ENV" > flagsmith/.env.local
+          if [ "$MERGED" = true ]; then node skills/flag-branches/scripts/fb.mjs down "$PR" --merged
+          else node skills/flag-branches/scripts/fb.mjs down "$PR"; fi
