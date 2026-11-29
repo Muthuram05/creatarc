@@ -10,6 +10,20 @@ Toggle Wars 2026 · **Track 03** Build on Open Source Flagsmith · **Track 04** 
 
 Built on a real, live site: [creatarc.in](https://www.creatarc.in), the website of CreatARC, a creative and business growth agency founded in Coimbatore. The site gets 200+ visits and 50–100 form submissions every month.
 
+## For judges
+
+| | What the judges look for | Where it is |
+|---|---|---|
+| **All tracks** | Use of Flagsmith | Self-hosted Flagsmith, feature flags, remote config, environments, CLI v2 and the JavaScript SDK ([How Flagsmith is used](#how-flagsmith-is-used)) |
+| | Impact | A real, live site moved off build-time switches: flip a flag and refresh, no redeploy ([What it did on creatarc.in](#what-it-did-on-creatarcin)) |
+| | Creativity | A flag branch per pull request: `pr-<n>` cloned from Staging, so one PR's flags never change another PR's preview |
+| | Demo video | [2:30 on YouTube](https://youtu.be/VJGC1NauY9I) |
+| **Track 03** | Built on self-hosted Flagsmith | Docker Compose plus a bootstrap script, and every GitHub check starts its own throwaway self-hosted Flagsmith ([Track 03](#track-03-built-on-open-source-flagsmith), [The GitHub check](#3-the-github-check)) |
+| **Track 04** | Completes the whole job | One prompt: switches found, code wired, tests written, flags created after one approval, PR environment, ON/OFF runs, PR comment, cleanup ([What it did on creatarc.in](#what-it-did-on-creatarcin)) |
+| | Token efficiency | ≈ 150 tokens always loaded, ≈ 780 when used; `fb test` prints 80 characters for a full ON/OFF run ([Output tokens by model](#output-tokens-by-model)) |
+| | Creative CLI use | `environment clone` per PR, `eval --js` as test fixtures, environment descriptions to mark what fb owns ([Track 04](#track-04-the-flag-branches-agent-skill)) |
+| | Safety around production | `fb plan` is a dry run; nothing is created until a person approves that plan's hash; flag states are written only in `pr-<n>`; 4 of 4 unsafe actions refused ([Safety refusals](#4-safety-refusals)) |
+
 ## At a glance
 
 | | |
@@ -42,11 +56,13 @@ Then, either way:
 
 1. **Wire the code** with `useFlag` / `useConfig`. Today's behaviour is the in-code fallback, so the site is unchanged if Flagsmith is down.
 2. **Write tests that follow the flag.** Each test reads the flag's state for the run it is in, so one test checks both ON and OFF.
-3. **Create the flags after a human approves** the exact plan (`fb plan` → `fb apply --confirm <hash>`).
+3. **Create the flags after a human approves** the exact plan (`fb plan` → `fb apply --confirm <hash>`). `fb plan` is a dry run: it lists what would be created and writes nothing.
 4. **Give the PR its own environment:** `pr-<n>` is cloned from Staging. Changing flags there affects only that PR.
 5. **Run the suite with every flag ON and OFF** against the flag state Flagsmith really serves (`flagsmith eval --js`).
 6. **Hand off:** one comment on the PR with the flags, the ON/OFF table and any collision with another open PR.
-7. **Clean up:** when the PR closes, `pr-<n>` is deleted, and flags only an unmerged PR used are deleted too.
+7. **Clean up:** when the PR closes, `pr-<n>` is deleted, and flags only an unmerged PR used are deleted too. `fb reap` finds leftover `pr-*` environments, as a dry run unless you pass `--apply`.
+
+**Rolling back.** A new feature's flag is off everywhere but its PR, so turning it off in Flagsmith puts the site back to today's behaviour on the next refresh, with no redeploy. If Flagsmith can't be reached, every flag falls back to today's behaviour in code.
 
 ```mermaid
 flowchart LR
@@ -281,6 +297,7 @@ The same two runs with the `flag-branches` skill on different coding agents: out
 
 - The code helpers and test helper are for React/Vite. `fb` itself works with any `npm test` suite.
 - Collision warnings read open PR diffs through `gh`.
+- `fb test` checks each flag's environment-level state, one flag at a time, ON then OFF. Segment and identity overrides, combinations of flags, and multivariate (Experimentation) flags aren't exercised yet.
 - The demo runs on self-hosted Flagsmith. Flagsmith Cloud works the same way through `FLAGSMITH_API_URL`.
 - creatarc.in in production uses the in-code fallbacks until `VITE_FLAGSMITH_ENVIRONMENT_KEY` and `VITE_FLAGSMITH_API_URL` point it at a hosted Flagsmith.
 
