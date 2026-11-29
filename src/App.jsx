@@ -13,6 +13,7 @@ import FinalCta from './components/FinalCta.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
 import useReveal from './hooks/useReveal.js'
+import { FEATURES } from './config/features.js'
 
 export default function App() {
   useReveal()
@@ -28,13 +29,13 @@ export default function App() {
         <StartProject />
         <Portfolio />
         <Studio />
-        <Careers />
+        {FEATURES.careers && <Careers />}
         <Location />
         <Contact />
         <FinalCta />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      {FEATURES.whatsappButton && <FloatingWhatsApp />}
     </>
   )
 }

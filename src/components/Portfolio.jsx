@@ -1,4 +1,5 @@
 import './Portfolio.css'
+import { FEATURES } from '../config/features.js'
 
 const FILTERS = ['All', 'Identity', 'Creative', 'L&D', 'Growth']
 
@@ -46,17 +47,19 @@ export default function Portfolio() {
           </p>
         </div>
 
-        <div className="portfolio__filters reveal">
-          {FILTERS.map((f, i) => (
-            <button
-              key={f}
-              className={`portfolio__filter ${i === 0 ? 'is-active' : ''}`}
-              type="button"
-            >
-              {f}
-            </button>
-          ))}
-        </div>
+        {FEATURES.portfolioFilters && (
+          <div className="portfolio__filters reveal">
+            {FILTERS.map((f, i) => (
+              <button
+                key={f}
+                className={`portfolio__filter ${i === 0 ? 'is-active' : ''}`}
+                type="button"
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="portfolio__grid">
           {WORK.map((w) => (

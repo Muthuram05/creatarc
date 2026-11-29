@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
+import { FEATURES } from '../config/features.js'
 import './Navbar.css'
 
-const LINKS = [
+const ALL_LINKS = [
   { label: 'Home', href: '#top' },
   { label: 'For Businesses', href: '#business' },
   { label: 'For Freelancers', href: '#careers' },
   { label: 'How It Works', href: '#work' },
   { label: 'About Us', href: '#studio' },
 ]
+
+const LINKS = ALL_LINKS.filter((l) => FEATURES.careers || l.href !== '#careers')
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
