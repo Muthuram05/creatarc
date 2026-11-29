@@ -26,6 +26,15 @@
       "owner": "ops",
       "expires": "never",
       "why": "Business WhatsApp/contact number, was hardcoded in 5 files"
+    },
+    {
+      "name": "post_task_opens_questionnaire",
+      "type": "toggle",
+      "default": false,
+      "owner": "growth",
+      "expires": "2027-06-30",
+      "pr": 3,
+      "why": "Post a Task buttons open the business questionnaire directly instead of scrolling to the Contact section"
     }
   ]
 }

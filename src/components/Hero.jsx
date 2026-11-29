@@ -1,3 +1,5 @@
+import { useFlag } from '../flags.jsx'
+import { useQuestionnaire } from '../questionnaire.jsx'
 import './Hero.css'
 
 /* ---------- inline line icons (inherit currentColor) ---------- */
@@ -123,6 +125,18 @@ const STATS = [
 const BRANDS = ['Google', 'Microsoft', 'Shopify', 'airtel', 'amazon']
 
 export default function Hero() {
+  const postTaskOpensQuestionnaire = useFlag('post_task_opens_questionnaire', false)
+  const openQuestionnaire = useQuestionnaire()
+
+  // When the flag is on, "Post a Task" opens the questionnaire directly instead
+  // of scrolling to the Contact section.
+  const onPostTask = (e) => {
+    if (postTaskOpensQuestionnaire) {
+      e.preventDefault()
+      openQuestionnaire()
+    }
+  }
+
   return (
     <section id="top" className="hero">
       <div className="container hero__inner">
@@ -159,7 +173,7 @@ export default function Hero() {
           </ul>
 
           <div className="hero__actions reveal">
-            <a href="#contact" className="btn btn--primary hero__cta">
+            <a href="#contact" className="btn btn--primary hero__cta" onClick={onPostTask}>
               Post a Task Now →
             </a>
             <a href="#work" className="hero__how">

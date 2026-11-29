@@ -14,6 +14,7 @@ import Footer from './components/Footer.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
 import useReveal from './hooks/useReveal.js'
 import { useFlag } from './flags.jsx'
+import { QuestionnaireProvider } from './questionnaire.jsx'
 
 export default function App() {
   useReveal()
@@ -21,7 +22,7 @@ export default function App() {
   const forFreelancers = useFlag('for_freelancers', true)
 
   return (
-    <>
+    <QuestionnaireProvider>
       <Navbar />
       <main>
         <Hero />
@@ -38,6 +39,6 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-    </>
+    </QuestionnaireProvider>
   )
 }

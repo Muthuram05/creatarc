@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
 import { useFlag } from '../flags.jsx'
+import { useQuestionnaire } from '../questionnaire.jsx'
 import './Navbar.css'
 
 const ALL_LINKS = [
@@ -16,6 +17,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const forBusinesses = useFlag('for_businesses', true)
   const forFreelancers = useFlag('for_freelancers', true)
+  const postTaskOpensQuestionnaire = useFlag('post_task_opens_questionnaire', false)
+  const openQuestionnaire = useQuestionnaire()
+
+  // When the flag is on, "Post a Task" opens the questionnaire directly instead
+  // of scrolling to the Contact section.
+  const onPostTask = (e) => {
+    setOpen(false)
+    if (postTaskOpensQuestionnaire) {
+      e.preventDefault()
+      openQuestionnaire()
+    }
+  }
 
   // Hide a nav link together with the section it opens.
   const LINKS = ALL_LINKS.filter(
@@ -45,14 +58,14 @@ export default function Navbar() {
             </a>
           ))}
           <div className="nav__cta-group nav__cta-group--mobile">
-            <a href="#contact" className="btn btn--primary" onClick={() => setOpen(false)}>
+            <a href="#contact" className="btn btn--primary" onClick={onPostTask}>
               Post a Task →
             </a>
           </div>
         </nav>
 
         <div className="nav__cta-group">
-          <a href="#contact" className="btn btn--primary">
+          <a href="#contact" className="btn btn--primary" onClick={onPostTask}>
             Post a Task →
           </a>
         </div>

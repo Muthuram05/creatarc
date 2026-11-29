@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import QuestionnaireModal from './QuestionnaireModal.jsx'
-import { businessSteps } from '../data/businessForm.js'
+import { useQuestionnaire } from '../questionnaire.jsx'
 import './Business.css'
 
 const iconProps = {
@@ -64,7 +62,7 @@ const FEATURES = [
 ]
 
 export default function Business() {
-  const [open, setOpen] = useState(false)
+  const openQuestionnaire = useQuestionnaire()
 
   return (
     <section id="business" className="business">
@@ -88,7 +86,7 @@ export default function Business() {
           <div className="business__actions reveal">
             <button
               className="btn btn--primary business__cta"
-              onClick={() => setOpen(true)}
+              onClick={openQuestionnaire}
             >
               Begin Onboarding →
             </button>
@@ -108,14 +106,6 @@ export default function Business() {
           </ul>
         </div>
       </div>
-
-      <QuestionnaireModal
-        open={open}
-        onClose={() => setOpen(false)}
-        title="Business Onboarding"
-        subtitle="Help us understand your business. Move through each section step by step — it takes about 5 minutes."
-        steps={businessSteps}
-      />
     </section>
   )
 }
